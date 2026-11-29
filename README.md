@@ -3,7 +3,7 @@
 Website học ngoại ngữ cho người Việt, giao diện tiếng Việt, theme "góc học tập" ấm áp (kem – đất nung – tím lavender), có chế độ sáng/tối và hiệu ứng mưa nhẹ.
 Hai khoá học, đều luyện đủ 4 kỹ năng **Nghe – Nói – Đọc – Viết**:
 - **Tiếng Anh từ con số 0 đến B2** – 4 cấp, 40 chặng, 80 bài.
-- **Tiếng Nhật sơ cấp (N5 → N4)** – theo trình tự ngữ pháp Minna no Nihongo (50 bài), có bảng chữ Hiragana / Katakana; hiện có Bài 1 – 5.
+- **Tiếng Nhật sơ cấp (N5 → N4)** – theo trình tự ngữ pháp Minna no Nihongo (50 bài), có bảng chữ Hiragana / Katakana; hiện có Bài 1 – 10.
 
 Web tĩnh thuần HTML/CSS/JS, không cần build, không cần cài thư viện.
 
@@ -87,7 +87,7 @@ js/core/japanese.js      Romaji → kana, chấm đáp án tiếng Nhật
 js/ui/rain.js            Hiệu ứng mưa nhẹ (tuỳ chọn)
 js/app.js                Router + các trang
 data/en.js               Khoá tiếng Anh (en-a2/b1/b2.js: cấp 2–4, en-pron.js: phát âm, en-talk.js: giao tiếp)
-data/ja.js               Khoá tiếng Nhật (kana, giáo trình 50 bài, Bài 1–5)
+data/ja.js               Khoá tiếng Nhật (kana, giáo trình 50 bài, Bài 1–10)
 tools/serve.js           Server tĩnh
 tools/validate.js        Kiểm tra dữ liệu khoá học
 ```
