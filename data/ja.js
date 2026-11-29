@@ -21,7 +21,7 @@ LEA.registerLanguage({
   level: 'N5 → N3',
   tagline: 'Theo trình tự ngữ pháp Minna no Nihongo · Sơ cấp',
   description:
-    'Lộ trình 70 bài: Bài 1 – 50 theo trình tự ngữ pháp của giáo trình Minna no Nihongo (N5 → N4), Bài 51 – 70 là ngữ pháp Trung cấp N3. Bắt đầu với bảng chữ kana, mỗi bài luyện đủ 4 kỹ năng Nghe – Nói – Đọc – Viết. Hiện đã có Bài 1 – 20; tiếp theo là hết N4 rồi lên N3.',
+    'Lộ trình 70 bài: Bài 1 – 50 theo trình tự ngữ pháp của giáo trình Minna no Nihongo (N5 → N4), Bài 51 – 70 là ngữ pháp Trung cấp N3. Bắt đầu với bảng chữ kana, mỗi bài luyện đủ 4 kỹ năng Nghe – Nói – Đọc – Viết. Hiện đã có Bài 1 – 25 (trọn Sơ cấp I · N5); tiếp theo là Sơ cấp II (N4) rồi Trung cấp (N3).',
   inputHint: 'Gõ kana, romaji (vd: watashi wa) hoặc kanji…',
   sampleSentence: 'こんにちは。いっしょに 日本語を 勉強しましょう。',
 
@@ -97,11 +97,11 @@ LEA.registerLanguage({
         { unit: 'b18', grammar: 'Thể từ điển; V ことが できます; 趣味は V ことです; V る / N の 前に' },
         { unit: 'b19', grammar: 'Thể た; V た ことが あります; V たり V たり します; 〜く / に なります' },
         { unit: 'b20', grammar: 'Thể thông thường (普通形) của động từ, tính từ, danh từ; うん / ううん; 〜けど' },
-        { title: 'Bài 21 · Ý kiến', grammar: '〜と 思います; 〜と 言いました; 〜でしょう?' },
-        { title: 'Bài 22 · Bổ nghĩa danh từ', grammar: 'Mệnh đề bổ nghĩa cho danh từ' },
-        { title: 'Bài 23 · Khi…', grammar: '〜とき; V る と (hệ quả tất yếu)' },
-        { title: 'Bài 24 · Cho và nhận', grammar: 'くれます; V て あげます / もらいます / くれます' },
-        { title: 'Bài 25 · Nếu…', grammar: 'V たら; V ても (dù…)' },
+        { unit: 'b21', grammar: '〜と 思います; 〜と 言いました / 伝えて ください; 〜でしょう？' },
+        { unit: 'b22', grammar: 'Mệnh đề bổ nghĩa cho danh từ (động từ, tính từ); V る 時間 / 約束' },
+        { unit: 'b23', grammar: '〜とき (V る / V た とき); V る と (hệ quả tất yếu, chỉ đường)' },
+        { unit: 'b24', grammar: 'くれます; V て あげます / もらいます / くれます' },
+        { unit: 'b25', grammar: '〜たら (nếu, sau khi); 〜ても (dù … vẫn); いくら / 何度 〜ても' },
       ],
     },
     {
@@ -2754,6 +2754,653 @@ LEA.registerLanguage({
             write: [
               { type: 'form', prompt: 'Tự luận · Chuyển sang thể thông thường', before: 'この ドラマ、すごく ', after: '。', answer: 'おもしろかった', hint: '(おもしろかったです)', vi: 'Phim này hay cực kỳ.' },
               { type: 'correct', wrong: 'その 話、本当だ？', answer: 'その 話、本当？', kana: 'その はなし、ほんとう？', vi: 'Chuyện đó thật à?' },
+            ],
+          },
+        },
+      ],
+    },
+
+    // ───────────────────────── BÀI 21 ─────────────────────────
+    {
+      id: 'b21', title: 'Ý kiến', titleEn: '〜と 思います', icon: '💭',
+      goal: 'Nói suy nghĩ, ý kiến; thuật lại lời người khác; xác nhận với でしょう.',
+      lessons: [
+        {
+          id: 'b21l1', title: 'Tôi nghĩ rằng…', titleEn: '〜と 思います', icon: '💭',
+          goal: 'Nói phán đoán, ý kiến với 〜と 思います.',
+          vocab: [
+            { ja: '思います', kana: 'おもいます', romaji: 'omoimasu', vi: 'nghĩ', emoji: '💭' },
+            { ja: '意見', kana: 'いけん', romaji: 'iken', vi: 'ý kiến', emoji: '🗨️' },
+            { ja: '賛成', kana: 'さんせい', romaji: 'sansei', vi: 'tán thành', emoji: '👍' },
+            { ja: '反対', kana: 'はんたい', romaji: 'hantai', vi: 'phản đối', emoji: '👎' },
+            { ja: 'たぶん', romaji: 'tabun', vi: 'có lẽ', emoji: '🤔' },
+            { ja: 'きっと', romaji: 'kitto', vi: 'chắc chắn, nhất định', emoji: '💯' },
+            { ja: '物価', kana: 'ぶっか', romaji: 'bukka', vi: 'vật giá', emoji: '🏷️' },
+            { ja: '交通', kana: 'こうつう', romaji: 'kōtsū', vi: 'giao thông', emoji: '🚦' },
+            { ja: '不便', kana: 'ふべん', romaji: 'fuben', vi: 'bất tiện', emoji: '😣' },
+            { ja: 'ニュース', romaji: 'nyūsu', vi: 'tin tức', emoji: '📰' },
+            { ja: '勝ちます', kana: 'かちます', romaji: 'kachimasu', vi: 'thắng', emoji: '🏆' },
+            { ja: '負けます', kana: 'まけます', romaji: 'makemasu', vi: 'thua', emoji: '😞' },
+          ],
+          grammar: {
+            title: '(thể thông thường) と 思います',
+            points: [
+              '<b>(thể thông thường) と 思います</b>: tôi nghĩ rằng … (phán đoán, ý kiến). Tính từ đuôi な và danh từ thêm <b>だ</b>: 便利<b>だ</b>と 思います.',
+              'Phán đoán phủ định thường đặt ở vế trước: 雨は 降らないと 思います (Tôi nghĩ trời sẽ không mưa).',
+              'Hỏi ý kiến: <b>N に ついて どう 思いますか</b> (Bạn nghĩ gì về N?).',
+              'Tán thành / phản đối: <b>N に 賛成です / 反対です</b>.',
+            ],
+            examples: [
+              { ja: 'たぶん 負けると 思います。', kana: 'たぶん まけると おもいます。', romaji: 'tabun makeru to omoimasu.', vi: 'Tôi nghĩ có lẽ sẽ thua.' },
+              { ja: 'きっと 勝つと 思います。', kana: 'きっと かつと おもいます。', romaji: 'kitto katsu to omoimasu.', vi: 'Tôi nghĩ chắc chắn sẽ thắng.' },
+            ],
+          },
+          sentences: [
+            { ja: '明日は 雨が 降ると 思います。', kana: 'あしたは あめが ふると おもいます。', romaji: 'ashita wa ame ga furu to omoimasu.', vi: 'Tôi nghĩ ngày mai trời sẽ mưa.' },
+            { ja: '日本は 物価が 高いと 思います。', kana: 'にほんは ぶっかが たかいと おもいます。', romaji: 'Nihon wa bukka ga takai to omoimasu.', vi: 'Tôi nghĩ vật giá ở Nhật cao.' },
+            { ja: '東京の 交通は 便利だと 思います。', kana: 'とうきょうの こうつうは べんりだと おもいます。', romaji: 'Tōkyō no kōtsū wa benri da to omoimasu.', vi: 'Tôi nghĩ giao thông ở Tokyo tiện lợi.' },
+            { ja: '田中さんは もう 帰ったと 思います。', kana: 'たなかさんは もう かえったと おもいます。', romaji: 'Tanaka-san wa mō kaetta to omoimasu.', vi: 'Tôi nghĩ anh Tanaka đã về rồi.' },
+            { ja: 'その 意見に 賛成です。', kana: 'その いけんに さんせいです。', romaji: 'sono iken ni sansei desu.', vi: 'Tôi tán thành ý kiến đó.' },
+            { ja: 'どちらが 勝つと 思いますか。', kana: 'どちらが かつと おもいますか。', romaji: 'dochira ga katsu to omoimasu ka.', vi: 'Bạn nghĩ bên nào sẽ thắng?' },
+          ],
+          reading: {
+            title: 'Trận bóng ngày mai',
+            text: '田中：明日の サッカーの 試合、どちらが 勝つと 思いますか。\nラン：日本が 勝つと 思います。\n田中：そうですか。私は 負けると 思います。相手は とても 強いですから。\nラン：でも 日本の 選手は 最近 上手に なりましたよ。',
+            kana: 'たなか：あしたの サッカーの しあい、どちらが かつと おもいますか。\nラン：にほんが かつと おもいます。\nたなか：そうですか。わたしは まけると おもいます。あいては とても つよいですから。\nラン：でも にほんの せんしゅは さいきん じょうずに なりましたよ。',
+            vi: 'Tanaka: Trận bóng đá ngày mai, em nghĩ bên nào sẽ thắng?\nLan: Em nghĩ Nhật Bản sẽ thắng.\nTanaka: Thế à. Anh nghĩ sẽ thua. Vì đối thủ rất mạnh.\nLan: Nhưng gần đây các cầu thủ Nhật đã giỏi lên rồi mà.',
+            questions: [
+              { q: 'Lan nghĩ đội nào sẽ thắng?', options: ['Nhật Bản', 'Đội đối thủ', 'Hai đội hoà', 'Không biết'], answer: 0 },
+              { q: 'Vì sao Tanaka nghĩ Nhật sẽ thua?', options: ['Vì đối thủ rất mạnh', 'Vì trời mưa', 'Vì cầu thủ bị thương', 'Vì Nhật chơi kém'], answer: 0 },
+              { q: 'Lan nói gì về các cầu thủ Nhật?', options: ['Gần đây họ đã giỏi lên', 'Họ đã già', 'Họ rất yếu', 'Họ ít luyện tập'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '東京の 交通は 便利___ 思います。', options: ['だと', 'と', 'だ'], answer: 0, vi: 'Tôi nghĩ giao thông ở Tokyo tiện lợi.' },
+              { q: '明日は 雨が 降る___ 思います。', options: ['と', 'を', 'に'], answer: 0, vi: 'Tôi nghĩ ngày mai trời sẽ mưa.' },
+              { pick: true, options: ['その 意見に 賛成です。', 'その 意見を 賛成です。', 'その 意見で 賛成です。'], answer: 0, vi: 'Tôi tán thành ý kiến đó.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Chuyển sang thể thông thường', before: '田中さんは もう ', after: 'と 思います。', answer: '帰った', reading: 'かえった', hint: '(帰りました)', vi: 'Tôi nghĩ anh Tanaka đã về rồi.' },
+              { type: 'correct', wrong: '日本は 物価が 高いだと 思います。', answer: '日本は 物価が 高いと 思います。', kana: 'にほんは ぶっかが たかいと おもいます。', vi: 'Tôi nghĩ vật giá ở Nhật cao.' },
+            ],
+          },
+        },
+        {
+          id: 'b21l2', title: 'Thuật lại, xác nhận', titleEn: '〜と 言いました・〜でしょう？', icon: '📞',
+          goal: 'Thuật lại lời người khác; nhắn lời; xác nhận và phỏng đoán với でしょう.',
+          vocab: [
+            { ja: '伝えます', kana: 'つたえます', romaji: 'tsutaemasu', vi: 'truyền đạt, nhắn lại', emoji: '📨' },
+            { ja: '社長', kana: 'しゃちょう', romaji: 'shachō', vi: 'giám đốc', emoji: '🧑‍💼' },
+            { ja: '会議', kana: 'かいぎ', romaji: 'kaigi', vi: 'cuộc họp', emoji: '🗓️' },
+            { ja: '間に合います', kana: 'まにあいます', romaji: 'maniaimasu', vi: 'kịp (giờ)', emoji: '⏱️' },
+            { ja: 'スピーチ', romaji: 'supīchi', vi: 'bài phát biểu', emoji: '🎤' },
+            { ja: '大事', kana: 'だいじ', romaji: 'daiji', vi: 'quan trọng', emoji: '⭐' },
+            { ja: '説明', kana: 'せつめい', romaji: 'setsumei', vi: 'sự giải thích', emoji: '🧑‍🏫' },
+            { ja: '疲れました', kana: 'つかれました', romaji: 'tsukaremashita', vi: 'mệt rồi', emoji: '😮‍💨' },
+            { ja: '道', kana: 'みち', romaji: 'michi', vi: 'con đường', emoji: '🛣️' },
+            { ja: '混みます', kana: 'こみます', romaji: 'komimasu', vi: 'đông, tắc', emoji: '🚗' },
+            { ja: '確か', kana: 'たしか', romaji: 'tashika', vi: 'hình như, nếu tôi nhớ không nhầm', emoji: '🧐' },
+            { ja: '同じ', kana: 'おなじ', romaji: 'onaji', vi: 'giống nhau, cùng', emoji: '🟰' },
+          ],
+          grammar: {
+            title: '〜と 言いました / 〜でしょう？',
+            points: [
+              '<b>「câu」と 言いました</b> (dẫn nguyên văn) hoặc <b>(thể thông thường) と 言いました</b> (thuật lại): ai đó đã nói rằng ….',
+              '<b>(thể thông thường) と 伝えて ください</b>: hãy nhắn với ai rằng ….',
+              '<b>〜でしょう？</b> (lên giọng): xác nhận điều người nghe cũng biết (… phải không?). <b>〜でしょう</b> (xuống giọng): phỏng đoán (có lẽ …).',
+              'Danh từ, tính từ đuôi な + でしょう không cần だ: 大事でしょう.',
+            ],
+            examples: [
+              { ja: '社長は「スピーチを します」と 言いました。', kana: 'しゃちょうは「スピーチを します」と いいました。', romaji: 'shachō wa "supīchi o shimasu" to iimashita.', vi: 'Giám đốc nói: "Tôi sẽ phát biểu."' },
+              { ja: 'みんな 同じだと 思います。', kana: 'みんな おなじだと おもいます。', romaji: 'minna onaji da to omoimasu.', vi: 'Tôi nghĩ mọi người đều giống nhau.' },
+            ],
+          },
+          sentences: [
+            { ja: '社長は 会議に 出ないと 言いました。', kana: 'しゃちょうは かいぎに でないと いいました。', romaji: 'shachō wa kaigi ni denai to iimashita.', vi: 'Giám đốc nói rằng sẽ không dự họp.' },
+            { ja: '田中さんに 遅れると 伝えて ください。', kana: 'たなかさんに おくれると つたえて ください。', romaji: 'Tanaka-san ni okureru to tsutaete kudasai.', vi: 'Hãy nhắn với anh Tanaka là tôi sẽ đến muộn.' },
+            { ja: '今日は 疲れたでしょう？', kana: 'きょうは つかれたでしょう？', romaji: 'kyō wa tsukareta deshō?', vi: 'Hôm nay mệt rồi phải không?' },
+            { ja: '道が 混んで いますから、間に合わないでしょう。', kana: 'みちが こんで いますから、まにあわないでしょう。', romaji: 'michi ga konde imasu kara, maniawanai deshō.', vi: 'Đường đang tắc nên có lẽ không kịp.' },
+            { ja: '会議の 説明は 大事でしょう？', kana: 'かいぎの せつめいは だいじでしょう？', romaji: 'kaigi no setsumei wa daiji deshō?', vi: 'Phần giải thích ở cuộc họp quan trọng mà, phải không?' },
+            { ja: '確か 二人は 同じ 大学でしょう？', kana: 'たしか ふたりは おなじ だいがくでしょう？', romaji: 'tashika futari wa onaji daigaku deshō?', vi: 'Hình như hai người học cùng trường đại học, phải không?' },
+          ],
+          reading: {
+            title: 'Nhắn lời',
+            text: '鈴木：ランさん、田中さんから 電話が ありましたよ。\nラン：何と 言いましたか。\n鈴木：道が 混んで いるから、会議に 間に合わないと 言いました。\nラン：そうですか。じゃ、社長に 伝えます。\n鈴木：お願いします。',
+            kana: 'すずき：ランさん、たなかさんから でんわが ありましたよ。\nラン：なんと いいましたか。\nすずき：みちが こんで いるから、かいぎに まにあわないと いいました。\nラン：そうですか。じゃ、しゃちょうに つたえます。\nすずき：おねがいします。',
+            vi: 'Suzuki: Lan ơi, anh Tanaka vừa gọi điện đấy.\nLan: Anh ấy nói gì ạ?\nSuzuki: Anh ấy nói đường đang tắc nên không kịp cuộc họp.\nLan: Thế ạ. Vậy em sẽ báo lại với giám đốc.\nSuzuki: Nhờ em nhé.',
+            questions: [
+              { q: 'Ai đã gọi điện?', options: ['Anh Tanaka', 'Giám đốc', 'Lan', 'Chị Suzuki'], answer: 0 },
+              { q: 'Vì sao anh ấy không kịp cuộc họp?', options: ['Vì đường tắc', 'Vì bị ốm', 'Vì quên', 'Vì có khách'], answer: 0 },
+              { q: 'Lan sẽ làm gì?', options: ['Báo lại cho giám đốc', 'Gọi lại cho Tanaka', 'Hoãn cuộc họp', 'Đi đón Tanaka'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '社長は 会議に 出ない___ 言いました。', options: ['と', 'を', 'に'], answer: 0, vi: 'Giám đốc nói rằng sẽ không dự họp.' },
+              { q: '今日は 疲れた___？', options: ['でしょう', 'ます', 'です'], answer: 0, vi: 'Hôm nay mệt rồi phải không?' },
+              { pick: true, options: ['会議の 説明は 大事でしょう？', '会議の 説明は 大事だでしょう？', '会議の 説明は 大事なでしょう？'], answer: 0, vi: 'Phần giải thích ở cuộc họp quan trọng mà, phải không?' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Điền trợ từ thích hợp', before: '田中さんに 遅れる', after: ' 伝えて ください。', answer: 'と', hint: '(trợ từ dẫn lời)', vi: 'Hãy nhắn với anh Tanaka là tôi sẽ đến muộn.' },
+              { type: 'correct', wrong: '道が 混んで いますから、間に合いないでしょう。', answer: '道が 混んで いますから、間に合わないでしょう。', kana: 'みちが こんで いますから、まにあわないでしょう。', vi: 'Đường đang tắc nên có lẽ không kịp.' },
+            ],
+          },
+        },
+      ],
+    },
+
+    // ───────────────────────── BÀI 22 ─────────────────────────
+    {
+      id: 'b22', title: 'Bổ nghĩa danh từ', titleEn: '〜た 人・〜する 時間', icon: '🧩',
+      goal: 'Mô tả người, vật, nơi chốn bằng mệnh đề đứng trước danh từ.',
+      lessons: [
+        {
+          id: 'b22l1', title: 'Người mà…, vật mà…', titleEn: 'Mệnh đề bổ nghĩa (động từ)', icon: '👓',
+          goal: 'Đặt mệnh đề động từ trước danh từ để mô tả.',
+          vocab: [
+            { ja: '眼鏡', kana: 'めがね', romaji: 'megane', vi: 'kính mắt', emoji: '👓' },
+            { ja: 'かけます', romaji: 'kakemasu', vi: 'đeo (kính)', emoji: '🤓' },
+            { ja: 'かぶります', romaji: 'kaburimasu', vi: 'đội (mũ)', emoji: '🧢' },
+            { ja: 'はきます', romaji: 'hakimasu', vi: 'đi, mặc (giày, quần, váy)', emoji: '👖' },
+            { ja: '帽子', kana: 'ぼうし', romaji: 'bōshi', vi: 'cái mũ', emoji: '👒' },
+            { ja: 'スカート', romaji: 'sukāto', vi: 'váy', emoji: '👗' },
+            { ja: 'ズボン', romaji: 'zubon', vi: 'quần dài', emoji: '👖' },
+            { ja: '生まれます', kana: 'うまれます', romaji: 'umaremasu', vi: 'được sinh ra', emoji: '👶' },
+            { ja: 'ケーキ', romaji: 'kēki', vi: 'bánh ngọt, bánh kem', emoji: '🍰' },
+            { ja: '焼きます', kana: 'やきます', romaji: 'yakimasu', vi: 'nướng', emoji: '🔥' },
+            { ja: '人気', kana: 'にんき', romaji: 'ninki', vi: 'sự được yêu thích', emoji: '🔥' },
+            { ja: '店員', kana: 'てんいん', romaji: "ten'in", vi: 'nhân viên cửa hàng', emoji: '🧑‍💼' },
+          ],
+          grammar: {
+            title: 'Mệnh đề bổ nghĩa cho danh từ',
+            points: [
+              'Mệnh đề bổ nghĩa đứng <b>trước</b> danh từ, động từ ở thể thông thường: 母が 焼いた ケーキ (chiếc bánh mẹ nướng).',
+              'Chủ ngữ trong mệnh đề bổ nghĩa dùng <b>が</b> (không dùng は): 私<b>が</b> 生まれた 町.',
+              'Mô tả người qua trang phục: 眼鏡を <b>かけて いる</b> / 帽子を <b>かぶって いる</b> / スカートを <b>はいて いる</b> 人.',
+              'Tiếng Việt cần "mà", "nơi mà"; tiếng Nhật chỉ cần đặt mệnh đề trước danh từ.',
+            ],
+            examples: [
+              { ja: 'ズボンを はいて いる 人は 私の 兄です。', kana: 'ズボンを はいて いる ひとは わたしの あにです。', romaji: 'zubon o haite iru hito wa watashi no ani desu.', vi: 'Người đang mặc quần dài là anh trai tôi.' },
+              { ja: '人気が ある 店です。', kana: 'にんきが ある みせです。', romaji: 'ninki ga aru mise desu.', vi: 'Đây là cửa hàng được nhiều người thích.' },
+            ],
+          },
+          sentences: [
+            { ja: '眼鏡を かけて いる 人は 田中さんです。', kana: 'めがねを かけて いる ひとは たなかさんです。', romaji: 'megane o kakete iru hito wa Tanaka-san desu.', vi: 'Người đang đeo kính là anh Tanaka.' },
+            { ja: '帽子を かぶって いる 人は だれですか。', kana: 'ぼうしを かぶって いる ひとは だれですか。', romaji: 'bōshi o kabutte iru hito wa dare desu ka.', vi: 'Người đang đội mũ là ai?' },
+            { ja: 'これは 母が 焼いた ケーキです。', kana: 'これは ははが やいた ケーキです。', romaji: 'kore wa haha ga yaita kēki desu.', vi: 'Đây là chiếc bánh mẹ tôi nướng.' },
+            { ja: '私が 生まれた 町は ハノイです。', kana: 'わたしが うまれた まちは ハノイです。', romaji: 'watashi ga umareta machi wa Hanoi desu.', vi: 'Thành phố nơi tôi sinh ra là Hà Nội.' },
+            { ja: '赤い スカートを はいて いる 店員に 聞いて ください。', kana: 'あかい スカートを はいて いる てんいんに きいて ください。', romaji: "akai sukāto o haite iru ten'in ni kiite kudasai.", vi: 'Hãy hỏi nhân viên đang mặc váy đỏ.' },
+            { ja: 'これは 今 いちばん 人気が ある ゲームです。', kana: 'これは いま いちばん にんきが ある ゲームです。', romaji: 'kore wa ima ichiban ninki ga aru gēmu desu.', vi: 'Đây là trò chơi được yêu thích nhất hiện nay.' },
+          ],
+          reading: {
+            title: 'Ảnh bữa tiệc',
+            text: 'ラン：これは 先週の パーティーの 写真です。\n鈴木：帽子を かぶって いる 人は だれですか。\nラン：私の クラスの 先生です。\n鈴木：隣で ケーキを 食べて いる 人は？\nラン：アンナさんです。その ケーキは アンナさんが 焼いた ケーキです。',
+            kana: 'ラン：これは せんしゅうの パーティーの しゃしんです。\nすずき：ぼうしを かぶって いる ひとは だれですか。\nラン：わたしの クラスの せんせいです。\nすずき：となりで ケーキを たべて いる ひとは？\nラン：アンナさんです。その ケーキは アンナさんが やいた ケーキです。',
+            vi: 'Lan: Đây là ảnh bữa tiệc tuần trước.\nSuzuki: Người đang đội mũ là ai vậy?\nLan: Là giáo viên lớp em.\nSuzuki: Còn người đang ăn bánh bên cạnh?\nLan: Là Anna. Chiếc bánh đó là bánh Anna tự nướng.',
+            questions: [
+              { q: 'Người đội mũ là ai?', options: ['Giáo viên lớp của Lan', 'Anna', 'Anh Tanaka', 'Bố của Lan'], answer: 0 },
+              { q: 'Người đang ăn bánh là ai?', options: ['Anna', 'Giáo viên', 'Lan', 'Chị Suzuki'], answer: 0 },
+              { q: 'Ai đã nướng chiếc bánh?', options: ['Anna', 'Lan', 'Giáo viên', 'Mẹ của Lan'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: 'これは 母___ 焼いた ケーキです。', options: ['が', 'を', 'で'], answer: 0, vi: 'Đây là chiếc bánh mẹ tôi nướng.' },
+              { q: '眼鏡を ___ いる 人は 田中さんです。', options: ['かけて', 'かぶって', 'はいて'], answer: 0, vi: 'Người đang đeo kính là anh Tanaka.' },
+              { pick: true, options: ['私が 生まれた 町は ハノイです。', '私が 生まれたの 町は ハノイです。', '私が 生まれました 町は ハノイです。'], answer: 0, vi: 'Thành phố nơi tôi sinh ra là Hà Nội.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Điền động từ thích hợp', before: '帽子を ', after: ' いる 人は だれですか。', answer: 'かぶって', hint: '(đội – thể て)', vi: 'Người đang đội mũ là ai?' },
+              { type: 'correct', wrong: 'これは 母は 焼いた ケーキです。', answer: 'これは 母が 焼いた ケーキです。', kana: 'これは ははが やいた ケーキです。', vi: 'Đây là chiếc bánh mẹ tôi nướng.' },
+            ],
+          },
+        },
+        {
+          id: 'b22l2', title: 'Tìm căn hộ', titleEn: '〜する 時間・〜い 部屋', icon: '🏢',
+          goal: 'Mô tả bằng mệnh đề tính từ; dùng V る 時間 / 約束.',
+          vocab: [
+            { ja: '手紙', kana: 'てがみ', romaji: 'tegami', vi: 'bức thư', emoji: '✉️' },
+            { ja: 'アパート', romaji: 'apāto', vi: 'căn hộ (chung cư nhỏ)', emoji: '🏢' },
+            { ja: '探します', kana: 'さがします', romaji: 'sagashimasu', vi: 'tìm', emoji: '🔍' },
+            { ja: '部屋', kana: 'へや', romaji: 'heya', vi: 'căn phòng', emoji: '🚪' },
+            { ja: '家賃', kana: 'やちん', romaji: 'yachin', vi: 'tiền thuê nhà', emoji: '💴' },
+            { ja: '広い', kana: 'ひろい', romaji: 'hiroi', vi: 'rộng', emoji: '↔️' },
+            { ja: '狭い', kana: 'せまい', romaji: 'semai', vi: 'chật, hẹp', emoji: '🤏' },
+            { ja: '場所', kana: 'ばしょ', romaji: 'basho', vi: 'địa điểm, chỗ', emoji: '📍' },
+            { ja: '条件', kana: 'じょうけん', romaji: 'jōken', vi: 'điều kiện', emoji: '📋' },
+            { ja: '台所', kana: 'だいどころ', romaji: 'daidokoro', vi: 'nhà bếp', emoji: '🍳' },
+            { ja: '日当たり', kana: 'ひあたり', romaji: 'hiatari', vi: 'ánh nắng (chiếu vào nhà)', emoji: '☀️' },
+            { ja: '不動産屋', kana: 'ふどうさんや', romaji: "fudōsan'ya", vi: 'văn phòng bất động sản', emoji: '🏘️' },
+          ],
+          grammar: {
+            title: 'Mệnh đề bổ nghĩa với tính từ / V る 時間',
+            points: [
+              'Mệnh đề tính từ đứng trước danh từ: 家賃が 安い 部屋 (phòng tiền thuê rẻ), 台所が 広い 部屋.',
+              '<b>V(từ điển) 時間 / 約束 / 用事</b>: thời gian / cuộc hẹn / việc để làm V – 手紙を 書く 時間が ありません.',
+              'Mệnh đề bổ nghĩa có thể dài, nhưng luôn đứng trước danh từ và chủ ngữ trong nó dùng が.',
+            ],
+            examples: [
+              { ja: '不動産屋で 部屋を 探します。', kana: 'ふどうさんやで へやを さがします。', romaji: "fudōsan'ya de heya o sagashimasu.", vi: 'Tôi tìm phòng ở văn phòng bất động sản.' },
+              { ja: '条件が いい アパートは 高いです。', kana: 'じょうけんが いい アパートは たかいです。', romaji: 'jōken ga ii apāto wa takai desu.', vi: 'Căn hộ điều kiện tốt thì đắt.' },
+            ],
+          },
+          sentences: [
+            { ja: '駅に 近い アパートを 探して います。', kana: 'えきに ちかい アパートを さがして います。', romaji: 'eki ni chikai apāto o sagashite imasu.', vi: 'Tôi đang tìm căn hộ gần ga.' },
+            { ja: '家賃が 安い 部屋は ありますか。', kana: 'やちんが やすい へやは ありますか。', romaji: 'yachin ga yasui heya wa arimasu ka.', vi: 'Có phòng nào tiền thuê rẻ không?' },
+            { ja: '台所が 広い 部屋が いいです。', kana: 'だいどころが ひろい へやが いいです。', romaji: 'daidokoro ga hiroi heya ga ii desu.', vi: 'Tôi thích phòng có bếp rộng.' },
+            { ja: '手紙を 書く 時間が ありません。', kana: 'てがみを かく じかんが ありません。', romaji: 'tegami o kaku jikan ga arimasen.', vi: 'Tôi không có thời gian viết thư.' },
+            { ja: '今日は 友達と 会う 約束が あります。', kana: 'きょうは ともだちと あう やくそくが あります。', romaji: 'kyō wa tomodachi to au yakusoku ga arimasu.', vi: 'Hôm nay tôi có hẹn gặp bạn.' },
+            { ja: '日当たりが いい 場所が 好きです。', kana: 'ひあたりが いい ばしょが すきです。', romaji: 'hiatari ga ii basho ga suki desu.', vi: 'Tôi thích chỗ có nhiều nắng.' },
+          ],
+          reading: {
+            title: 'Ở văn phòng bất động sản',
+            text: '不動産屋：どんな 部屋が いいですか。\nラン：駅から 歩いて 十分ぐらいの 部屋が いいです。\n不動産屋：家賃は？\nラン：五万円ぐらいが いいです。台所が 広くて、日当たりが いい 部屋を 探して います。\n不動産屋：じゃ、この アパートは どうですか。',
+            kana: 'ふどうさんや：どんな へやが いいですか。\nラン：えきから あるいて じゅっぷんぐらいの へやが いいです。\nふどうさんや：やちんは？\nラン：ごまんえんぐらいが いいです。だいどころが ひろくて、ひあたりが いい へやを さがして います。\nふどうさんや：じゃ、この アパートは どうですか。',
+            vi: 'Nhân viên: Chị muốn phòng như thế nào ạ?\nLan: Tôi muốn phòng cách ga khoảng 10 phút đi bộ.\nNhân viên: Còn tiền thuê?\nLan: Khoảng 50.000 yên. Tôi đang tìm phòng có bếp rộng và nhiều nắng.\nNhân viên: Vậy căn hộ này thì sao ạ?',
+            questions: [
+              { q: 'Lan muốn phòng cách ga bao xa?', options: ['Khoảng 10 phút đi bộ', 'Khoảng 5 phút', 'Khoảng 30 phút', 'Ngay cạnh ga'], answer: 0 },
+              { q: 'Lan muốn tiền thuê khoảng bao nhiêu?', options: ['50.000 yên', '100.000 yên', '30.000 yên', '10.000 yên'], answer: 0 },
+              { q: 'Lan muốn căn phòng thế nào?', options: ['Bếp rộng, nhiều nắng', 'Gần trường', 'Có vườn', 'Ở tầng cao'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '駅に 近い アパートを 探して ___。', options: ['います', 'あります', 'でした'], answer: 0, vi: 'Tôi đang tìm căn hộ gần ga.' },
+              { q: '手紙を 書く ___が ありません。', options: ['時間', '人間', '間'], answer: 0, vi: 'Tôi không có thời gian viết thư.' },
+              { pick: true, options: ['家賃が 安い 部屋は ありますか。', '家賃が 安いの 部屋は ありますか。', '家賃が 安いな 部屋は ありますか。'], answer: 0, vi: 'Có phòng nào tiền thuê rẻ không?' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Chia sang thể từ điển', before: '今日は 友達と ', after: ' 約束が あります。', answer: '会う', reading: 'あう', hint: '(会います)', vi: 'Hôm nay tôi có hẹn gặp bạn.' },
+              { type: 'correct', wrong: '日当たりが いいな 場所が 好きです。', answer: '日当たりが いい 場所が 好きです。', kana: 'ひあたりが いい ばしょが すきです。', vi: 'Tôi thích chỗ có nhiều nắng.' },
+            ],
+          },
+        },
+      ],
+    },
+
+    // ───────────────────────── BÀI 23 ─────────────────────────
+    {
+      id: 'b23', title: 'Khi…', titleEn: '〜とき・〜と', icon: '⏳',
+      goal: 'Nói "khi…" với とき; nói hệ quả tất yếu, chỉ đường với と.',
+      lessons: [
+        {
+          id: 'b23l1', title: 'Khi…', titleEn: '〜とき', icon: '🧳',
+          goal: 'Dùng とき với động từ, tính từ, danh từ; phân biệt V る とき / V た とき.',
+          vocab: [
+            { ja: 'とき', romaji: 'toki', vi: 'khi, lúc', emoji: '⏳' },
+            { ja: '寂しい', kana: 'さびしい', romaji: 'sabishii', vi: 'buồn, cô đơn', emoji: '🥺' },
+            { ja: '困ります', kana: 'こまります', romaji: 'komarimasu', vi: 'gặp khó khăn, bối rối', emoji: '😥' },
+            { ja: '使い方', kana: 'つかいかた', romaji: 'tsukaikata', vi: 'cách sử dụng', emoji: '📘' },
+            { ja: 'お礼', kana: 'おれい', romaji: 'orei', vi: 'lời cảm ơn, quà cảm ơn', emoji: '🙇' },
+            { ja: '挨拶', kana: 'あいさつ', romaji: 'aisatsu', vi: 'chào hỏi', emoji: '👋' },
+            { ja: '道に 迷います', kana: 'みちに まよいます', romaji: 'michi ni mayoimasu', vi: 'lạc đường', emoji: '🧭' },
+            { ja: 'コンビニ', romaji: 'konbini', vi: 'cửa hàng tiện lợi', emoji: '🏪' },
+            { ja: '留守', kana: 'るす', romaji: 'rusu', vi: 'vắng nhà', emoji: '🚪' },
+            { ja: '引っ越します', kana: 'ひっこします', romaji: 'hikkoshimasu', vi: 'chuyển nhà', emoji: '📦' },
+            { ja: 'お年寄り', kana: 'おとしより', romaji: 'otoshiyori', vi: 'người già', emoji: '👴' },
+            { ja: '席', kana: 'せき', romaji: 'seki', vi: 'chỗ ngồi', emoji: '💺' },
+          ],
+          grammar: {
+            title: '(thể thông thường) とき',
+            points: [
+              '<b>(thể thông thường) とき</b>: khi … – 寂しい とき, 子ども<b>の</b> とき, 暇<b>な</b> とき.',
+              '<b>V(từ điển) とき</b>: việc ở vế sau xảy ra trước hoặc trong lúc V chưa xong – 日本へ 来る とき (trên đường sang Nhật).',
+              '<b>V(た) とき</b>: việc ở vế sau xảy ra sau khi V đã xong – 日本へ 来た とき (khi đã đến Nhật).',
+              'Danh từ + <b>の</b> とき; tính từ đuôi な + <b>な</b> とき.',
+            ],
+            examples: [
+              { ja: '引っ越した とき、近所の 人に 挨拶しました。', kana: 'ひっこした とき、きんじょの ひとに あいさつしました。', romaji: 'hikkoshita toki, kinjo no hito ni aisatsu shimashita.', vi: 'Khi chuyển nhà đến, tôi đã chào hỏi hàng xóm.' },
+              { ja: '留守の とき、荷物が 来ました。', kana: 'るすの とき、にもつが きました。', romaji: 'rusu no toki, nimotsu ga kimashita.', vi: 'Lúc tôi vắng nhà thì có đồ gửi đến.' },
+            ],
+          },
+          sentences: [
+            { ja: '道に 迷った とき、交番で 聞きます。', kana: 'みちに まよった とき、こうばんで ききます。', romaji: 'michi ni mayotta toki, kōban de kikimasu.', vi: 'Khi lạc đường, tôi hỏi ở đồn cảnh sát.' },
+            { ja: '寂しい とき、家族に 電話します。', kana: 'さびしい とき、かぞくに でんわします。', romaji: 'sabishii toki, kazoku ni denwa shimasu.', vi: 'Khi buồn, tôi gọi điện cho gia đình.' },
+            { ja: '子どもの とき、よく 川で 遊びました。', kana: 'こどもの とき、よく かわで あそびました。', romaji: 'kodomo no toki, yoku kawa de asobimashita.', vi: 'Hồi nhỏ, tôi hay chơi ở sông.' },
+            { ja: '日本へ 来る とき、空港で 本を 買いました。', kana: 'にほんへ くる とき、くうこうで ほんを かいました。', romaji: 'Nihon e kuru toki, kūkō de hon o kaimashita.', vi: 'Lúc sang Nhật, tôi đã mua sách ở sân bay (trước khi bay).' },
+            { ja: '日本へ 来た とき、友達が 迎えに 来ました。', kana: 'にほんへ きた とき、ともだちが むかえに きました。', romaji: 'Nihon e kita toki, tomodachi ga mukae ni kimashita.', vi: 'Khi tôi đến Nhật, bạn tôi đã ra đón.' },
+            { ja: '使い方が わからない とき、先生に 聞きます。', kana: 'つかいかたが わからない とき、せんせいに ききます。', romaji: 'tsukaikata ga wakaranai toki, sensei ni kikimasu.', vi: 'Khi không biết cách dùng, tôi hỏi giáo viên.' },
+          ],
+          reading: {
+            title: 'Khi mới đến Nhật',
+            text: 'ランさんは 日本へ 来た とき、日本語が 少しだけ わかりました。\n道に 迷った とき、とても 困りました。\nでも コンビニの 店員が 親切に 道を 教えました。\n寂しい とき、ランさんは 家族と 話します。',
+            kana: 'ランさんは にほんへ きた とき、にほんごが すこしだけ わかりました。\nみちに まよった とき、とても こまりました。\nでも コンビニの てんいんが しんせつに みちを おしえました。\nさびしい とき、ランさんは かぞくと はなします。',
+            vi: 'Khi mới đến Nhật, Lan chỉ hiểu một chút tiếng Nhật.\nKhi bị lạc đường, cô ấy đã rất bối rối.\nNhưng nhân viên cửa hàng tiện lợi đã tận tình chỉ đường cho cô.\nKhi buồn, Lan nói chuyện với gia đình.',
+            questions: [
+              { q: 'Khi mới đến Nhật, tiếng Nhật của Lan thế nào?', options: ['Chỉ hiểu một chút', 'Rất giỏi', 'Hoàn toàn không biết', 'Khá tốt'], answer: 0 },
+              { q: 'Ai đã chỉ đường cho Lan?', options: ['Nhân viên cửa hàng tiện lợi', 'Cảnh sát', 'Anh Tanaka', 'Hàng xóm'], answer: 0 },
+              { q: 'Khi buồn, Lan làm gì?', options: ['Nói chuyện với gia đình', 'Đi mua sắm', 'Đi ngủ', 'Xem phim'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '寂しい ___、家族に 電話します。', options: ['とき', 'より', 'まで'], answer: 0, vi: 'Khi buồn, tôi gọi điện cho gia đình.' },
+              { q: '子ども___ とき、よく 川で 遊びました。', options: ['の', 'な', 'だ'], answer: 0, vi: 'Hồi nhỏ, tôi hay chơi ở sông.' },
+              { pick: true, options: ['日本へ 来た とき、友達が 迎えに 来ました。', '日本へ 来たの とき、友達が 迎えに 来ました。', '日本へ 来ました とき、友達が 迎えに 来ました。'], answer: 0, vi: 'Khi tôi đến Nhật, bạn tôi đã ra đón.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Điền từ thích hợp', before: '暇', after: ' とき、何を しますか。', answer: 'な', hint: '(tính từ đuôi な + … とき)', vi: 'Khi rảnh bạn làm gì?' },
+              { type: 'correct', wrong: '留守な とき、荷物が 来ました。', answer: '留守の とき、荷物が 来ました。', kana: 'るすの とき、にもつが きました。', vi: 'Lúc tôi vắng nhà thì có đồ gửi đến.' },
+            ],
+          },
+        },
+        {
+          id: 'b23l2', title: 'Hễ… thì…', titleEn: 'V る と', icon: '🗺️',
+          goal: 'Dùng V る と để hướng dẫn cách dùng máy móc và chỉ đường.',
+          vocab: [
+            { ja: '回します', kana: 'まわします', romaji: 'mawashimasu', vi: 'vặn, xoay', emoji: '🔄' },
+            { ja: '引きます', kana: 'ひきます', romaji: 'hikimasu', vi: 'kéo', emoji: '🫳' },
+            { ja: '動きます', kana: 'うごきます', romaji: 'ugokimasu', vi: 'chuyển động, chạy (máy)', emoji: '⚙️' },
+            { ja: '出ます', kana: 'でます', romaji: 'demasu', vi: 'ra, chảy ra', emoji: '💧' },
+            { ja: '音', kana: 'おと', romaji: 'oto', vi: 'âm thanh', emoji: '🔊' },
+            { ja: 'お湯', kana: 'おゆ', romaji: 'oyu', vi: 'nước nóng', emoji: '♨️' },
+            { ja: 'つまみ', romaji: 'tsumami', vi: 'núm vặn', emoji: '🎛️' },
+            { ja: '曲がります', kana: 'まがります', romaji: 'magarimasu', vi: 'rẽ', emoji: '↪️' },
+            { ja: '信号', kana: 'しんごう', romaji: 'shingō', vi: 'đèn giao thông', emoji: '🚦' },
+            { ja: '橋', kana: 'はし', romaji: 'hashi', vi: 'cây cầu', emoji: '🌉' },
+            { ja: '渡ります', kana: 'わたります', romaji: 'watarimasu', vi: 'băng qua', emoji: '🚶' },
+            { ja: '交差点', kana: 'こうさてん', romaji: 'kōsaten', vi: 'ngã tư', emoji: '✖️' },
+          ],
+          grammar: {
+            title: 'V(từ điển) と、…',
+            points: [
+              '<b>V(từ điển) と、vế 2</b>: hễ / cứ làm V thì (tất yếu) xảy ra vế 2. Dùng để hướng dẫn cách dùng máy móc, chỉ đường, nói quy luật tự nhiên.',
+              'Vế 2 không thể là ý muốn, lời mời, lời nhờ: không nói ×押すと、来て ください.',
+              'Chỉ đường: (nơi) <b>を</b> 曲がります / 渡ります / まっすぐ 行きます.',
+            ],
+            examples: [
+              { ja: '春に なると、花が 咲きます。', kana: 'はるに なると、はなが さきます。', romaji: 'haru ni naru to, hana ga sakimasu.', vi: 'Cứ đến mùa xuân là hoa nở.' },
+              { ja: '信号を 渡ると、右に 銀行が あります。', kana: 'しんごうを わたると、みぎに ぎんこうが あります。', romaji: 'shingō o wataru to, migi ni ginkō ga arimasu.', vi: 'Qua đèn giao thông sẽ thấy ngân hàng bên phải.' },
+            ],
+          },
+          sentences: [
+            { ja: 'この ボタンを 押すと、お湯が 出ます。', kana: 'この ボタンを おすと、おゆが でます。', romaji: 'kono botan o osu to, oyu ga demasu.', vi: 'Bấm nút này thì nước nóng sẽ chảy ra.' },
+            { ja: 'つまみを 右へ 回すと、音が 大きく なります。', kana: 'つまみを みぎへ まわすと、おとが おおきく なります。', romaji: 'tsumami o migi e mawasu to, oto ga ōkiku narimasu.', vi: 'Vặn núm sang phải thì âm thanh to lên.' },
+            { ja: 'これを 引くと、機械が 動きます。', kana: 'これを ひくと、きかいが うごきます。', romaji: 'kore o hiku to, kikai ga ugokimasu.', vi: 'Kéo cái này thì máy chạy.' },
+            { ja: '二つ目の 信号を 右へ 曲がると、駅が あります。', kana: 'ふたつめの しんごうを みぎへ まがると、えきが あります。', romaji: 'futatsume no shingō o migi e magaru to, eki ga arimasu.', vi: 'Rẽ phải ở đèn giao thông thứ hai sẽ thấy nhà ga.' },
+            { ja: '橋を 渡ると、左に 郵便局が あります。', kana: 'はしを わたると、ひだりに ゆうびんきょくが あります。', romaji: 'hashi o wataru to, hidari ni yūbinkyoku ga arimasu.', vi: 'Qua cầu sẽ thấy bưu điện bên trái.' },
+            { ja: '交差点を まっすぐ 行くと、公園が 見えます。', kana: 'こうさてんを まっすぐ いくと、こうえんが みえます。', romaji: 'kōsaten o massugu iku to, kōen ga miemasu.', vi: 'Đi thẳng qua ngã tư sẽ thấy công viên.' },
+          ],
+          reading: {
+            title: 'Đường đến thư viện',
+            text: 'ラン：すみません。図書館は どこですか。\n男の人：この 道を まっすぐ 行くと、交差点が あります。\n男の人：交差点を 右へ 曲がると、橋が あります。\n男の人：橋を 渡ると、左に 図書館が ありますよ。\nラン：ありがとう ございました。',
+            kana: 'ラン：すみません。としょかんは どこですか。\nおとこのひと：この みちを まっすぐ いくと、こうさてんが あります。\nおとこのひと：こうさてんを みぎへ まがると、はしが あります。\nおとこのひと：はしを わたると、ひだりに としょかんが ありますよ。\nラン：ありがとう ございました。',
+            vi: 'Lan: Xin lỗi. Thư viện ở đâu ạ?\nNgười đàn ông: Đi thẳng con đường này sẽ có một ngã tư.\nNgười đàn ông: Rẽ phải ở ngã tư sẽ có một cây cầu.\nNgười đàn ông: Qua cầu thì thư viện ở bên trái đấy.\nLan: Cảm ơn anh nhiều ạ.',
+            questions: [
+              { q: 'Đi thẳng thì đến đâu trước?', options: ['Ngã tư', 'Cây cầu', 'Thư viện', 'Nhà ga'], answer: 0 },
+              { q: 'Ở ngã tư rẽ hướng nào?', options: ['Bên phải', 'Bên trái', 'Đi thẳng', 'Quay lại'], answer: 0 },
+              { q: 'Thư viện ở đâu?', options: ['Bên trái, sau khi qua cầu', 'Bên phải ngã tư', 'Ngay trước cầu', 'Cạnh nhà ga'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: 'この ボタンを 押す___、お湯が 出ます。', options: ['と', 'を', 'で'], answer: 0, vi: 'Bấm nút này thì nước nóng sẽ chảy ra.' },
+              { q: '橋を ___と、左に 郵便局が あります。', options: ['渡る', '渡った', '渡って'], answer: 0, vi: 'Qua cầu sẽ thấy bưu điện bên trái.' },
+              { pick: true, options: ['つまみを 右へ 回すと、音が 大きく なります。', 'つまみを 右へ 回したと、音が 大きく なります。', 'つまみを 右へ 回すと、音が 大きいに なります。'], answer: 0, vi: 'Vặn núm sang phải thì âm thanh to lên.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Chia sang thể từ điển', before: 'これを ', after: 'と、機械が 動きます。', answer: '引く', reading: 'ひく', hint: '(引きます)', vi: 'Kéo cái này thì máy chạy.' },
+              { type: 'correct', wrong: '二つ目の 信号を 右へ 曲がると、駅を あります。', answer: '二つ目の 信号を 右へ 曲がると、駅が あります。', kana: 'ふたつめの しんごうを みぎへ まがると、えきが あります。', vi: 'Rẽ phải ở đèn giao thông thứ hai sẽ thấy nhà ga.' },
+            ],
+          },
+        },
+      ],
+    },
+
+    // ───────────────────────── BÀI 24 ─────────────────────────
+    {
+      id: 'b24', title: 'Cho và nhận', titleEn: 'くれます・〜て あげます', icon: '🤝',
+      goal: 'Nói người khác cho mình gì; làm giúp và được làm giúp.',
+      lessons: [
+        {
+          id: 'b24l1', title: 'Ai đó cho tôi', titleEn: 'くれます', icon: '🧣',
+          goal: 'Phân biệt あげます / くれます / もらいます.',
+          vocab: [
+            { ja: 'くれます', romaji: 'kuremasu', vi: 'cho (tôi)', emoji: '🎁' },
+            { ja: '妹', kana: 'いもうと', romaji: 'imōto', vi: 'em gái (của mình)', emoji: '👧' },
+            { ja: '弟', kana: 'おとうと', romaji: 'otōto', vi: 'em trai (của mình)', emoji: '👦' },
+            { ja: '兄', kana: 'あに', romaji: 'ani', vi: 'anh trai (của mình)', emoji: '🧑' },
+            { ja: '姉', kana: 'あね', romaji: 'ane', vi: 'chị gái (của mình)', emoji: '👩' },
+            { ja: '祖母', kana: 'そぼ', romaji: 'sobo', vi: 'bà (của mình)', emoji: '👵' },
+            { ja: 'ネックレス', romaji: 'nekkuresu', vi: 'dây chuyền', emoji: '📿' },
+            { ja: '財布', kana: 'さいふ', romaji: 'saifu', vi: 'cái ví', emoji: '👛' },
+            { ja: 'ハンカチ', romaji: 'hankachi', vi: 'khăn tay', emoji: '🧻' },
+            { ja: '手袋', kana: 'てぶくろ', romaji: 'tebukuro', vi: 'găng tay', emoji: '🧤' },
+            { ja: 'マフラー', romaji: 'mafurā', vi: 'khăn quàng cổ', emoji: '🧣' },
+            { ja: 'お祝い', kana: 'おいわい', romaji: 'oiwai', vi: 'quà chúc mừng', emoji: '🎉' },
+          ],
+          grammar: {
+            title: 'あげます / くれます / もらいます',
+            points: [
+              '<b>(người khác) が (tôi) に N を くれます</b>: ai đó cho, tặng <b>tôi</b> (hoặc người nhà tôi).',
+              '<b>あげます</b>: tôi cho người khác. <b>くれます</b>: người khác cho tôi. <b>もらいます</b>: tôi nhận từ người khác (に hoặc から).',
+              'Người nhận là tôi thì thường lược bỏ 私に: 姉は 財布を くれました.',
+              'Nói về anh chị em của mình: 兄, 姉, 弟, 妹; của người khác: お兄さん, お姉さん, 弟さん, 妹さん.',
+            ],
+            examples: [
+              { ja: 'もらった ネックレスは とても きれいです。', romaji: 'moratta nekkuresu wa totemo kirei desu.', vi: 'Chiếc dây chuyền được tặng rất đẹp.' },
+              { ja: '妹に お祝いを あげます。', kana: 'いもうとに おいわいを あげます。', romaji: 'imōto ni oiwai o agemasu.', vi: 'Tôi tặng quà chúc mừng cho em gái.' },
+            ],
+          },
+          sentences: [
+            { ja: '母が 私に マフラーを くれました。', kana: 'ははが わたしに マフラーを くれました。', romaji: 'haha ga watashi ni mafurā o kuremashita.', vi: 'Mẹ đã cho tôi chiếc khăn quàng.' },
+            { ja: '姉は 誕生日に 財布を くれました。', kana: 'あねは たんじょうびに さいふを くれました。', romaji: 'ane wa tanjōbi ni saifu o kuremashita.', vi: 'Chị gái đã tặng tôi chiếc ví vào sinh nhật.' },
+            { ja: 'この 手袋は 祖母が くれました。', kana: 'この てぶくろは そぼが くれました。', romaji: 'kono tebukuro wa sobo ga kuremashita.', vi: 'Đôi găng tay này bà đã cho tôi.' },
+            { ja: '弟に ハンカチを あげました。', kana: 'おとうとに ハンカチを あげました。', romaji: 'otōto ni hankachi o agemashita.', vi: 'Tôi đã tặng em trai chiếc khăn tay.' },
+            { ja: '兄から お祝いを もらいました。', kana: 'あにから おいわいを もらいました。', romaji: 'ani kara oiwai o moraimashita.', vi: 'Tôi đã nhận quà chúc mừng từ anh trai.' },
+            { ja: 'だれが その ネックレスを くれましたか。', romaji: 'dare ga sono nekkuresu o kuremashita ka.', vi: 'Ai đã tặng bạn chiếc dây chuyền đó?' },
+          ],
+          reading: {
+            title: 'Quà sinh nhật',
+            text: '先週は ランさんの 誕生日でした。\nお母さんが マフラーを くれました。\nお姉さんは 財布を くれました。\nランさんは とても うれしかったです。',
+            kana: 'せんしゅうは ランさんの たんじょうびでした。\nおかあさんが マフラーを くれました。\nおねえさんは さいふを くれました。\nランさんは とても うれしかったです。',
+            vi: 'Tuần trước là sinh nhật Lan.\nMẹ đã tặng Lan chiếc khăn quàng.\nChị gái tặng Lan chiếc ví.\nLan rất vui.',
+            questions: [
+              { q: 'Mẹ tặng Lan gì?', options: ['Khăn quàng cổ', 'Cái ví', 'Dây chuyền', 'Găng tay'], answer: 0 },
+              { q: 'Chị gái tặng Lan gì?', options: ['Cái ví', 'Khăn quàng cổ', 'Khăn tay', 'Quyển sách'], answer: 0 },
+              { q: 'Lan cảm thấy thế nào?', options: ['Rất vui', 'Buồn', 'Mệt', 'Bình thường'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '母が 私に マフラーを ___。', options: ['くれました', 'あげました', 'もらいました'], answer: 0, vi: 'Mẹ đã cho tôi chiếc khăn quàng.' },
+              { q: '兄___ お祝いを もらいました。', options: ['から', 'が', 'を'], answer: 0, vi: 'Tôi đã nhận quà chúc mừng từ anh trai.' },
+              { pick: true, options: ['この 手袋は 祖母が くれました。', 'この 手袋は 祖母が あげました。', 'この 手袋は 祖母を くれました。'], answer: 0, vi: 'Đôi găng tay này bà đã cho tôi.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Điền động từ cho / nhận', before: '姉は 誕生日に 財布を ', after: '。', answer: 'くれました', hint: '(chị gái cho tôi)', vi: 'Chị gái đã tặng tôi chiếc ví vào sinh nhật.' },
+              { type: 'correct', wrong: '弟に ハンカチを くれました。', answer: '弟に ハンカチを あげました。', kana: 'おとうとに ハンカチを あげました。', vi: 'Tôi đã tặng em trai chiếc khăn tay.' },
+            ],
+          },
+        },
+        {
+          id: 'b24l2', title: 'Làm giúp', titleEn: '〜て あげます・もらいます・くれます', icon: '🛠️',
+          goal: 'Nói làm giúp ai, được ai làm giúp với て あげます / もらいます / くれます.',
+          vocab: [
+            { ja: '直します', kana: 'なおします', romaji: 'naoshimasu', vi: 'sửa', emoji: '🔧' },
+            { ja: '連れて 行きます', kana: 'つれて いきます', romaji: 'tsurete ikimasu', vi: 'dẫn (ai) đi', emoji: '🧑‍🧒' },
+            { ja: '持って 行きます', kana: 'もって いきます', romaji: 'motte ikimasu', vi: 'mang (đồ) đi', emoji: '🎒' },
+            { ja: '案内します', kana: 'あんないします', romaji: 'annai shimasu', vi: 'hướng dẫn, dẫn đường', emoji: '🧭' },
+            { ja: '説明します', kana: 'せつめいします', romaji: 'setsumei shimasu', vi: 'giải thích', emoji: '🗣️' },
+            { ja: '修理', kana: 'しゅうり', romaji: 'shūri', vi: 'việc sửa chữa', emoji: '🛠️' },
+            { ja: 'おじいさん', romaji: 'ojiisan', vi: 'ông, cụ ông', emoji: '👴' },
+            { ja: 'おばあさん', romaji: 'obāsan', vi: 'bà, cụ bà', emoji: '👵' },
+            { ja: '近所', kana: 'きんじょ', romaji: 'kinjo', vi: 'hàng xóm, khu lân cận', emoji: '🏘️' },
+            { ja: '引っ越し', kana: 'ひっこし', romaji: 'hikkoshi', vi: 'việc chuyển nhà', emoji: '📦' },
+            { ja: '親切に', kana: 'しんせつに', romaji: 'shinsetsu ni', vi: 'một cách tận tình', emoji: '🤗' },
+            { ja: 'お弁当', kana: 'おべんとう', romaji: 'obentō', vi: 'cơm hộp', emoji: '🍱' },
+          ],
+          grammar: {
+            title: 'V て あげます / V て もらいます / V て くれます',
+            points: [
+              '<b>V て あげます</b>: tôi làm giúp ai đó. Tránh nói trực tiếp với người trên vì nghe như kể công.',
+              '<b>(người) に V て もらいます</b>: tôi được ai đó làm giúp.',
+              '<b>(người) が V て くれます</b>: ai đó làm giúp tôi – thể hiện sự biết ơn.',
+              'Muốn bày tỏ lòng biết ơn, người Nhật thường dùng て くれました / て もらいました thay vì chỉ nói V ました.',
+            ],
+            examples: [
+              { ja: '先生が 文法を 説明して くれました。', kana: 'せんせいが ぶんぽうを せつめいして くれました。', romaji: 'sensei ga bunpō o setsumei shite kuremashita.', vi: 'Thầy đã giải thích ngữ pháp cho tôi.' },
+              { ja: '修理を して もらいました。', kana: 'しゅうりを して もらいました。', romaji: 'shūri o shite moraimashita.', vi: 'Tôi đã được người ta sửa giúp.' },
+            ],
+          },
+          sentences: [
+            { ja: '私は おばあさんの 荷物を 持って あげました。', kana: 'わたしは おばあさんの にもつを もって あげました。', romaji: 'watashi wa obāsan no nimotsu o motte agemashita.', vi: 'Tôi đã mang đồ giúp cụ bà.' },
+            { ja: '友達が 引っ越しを 手伝って くれました。', kana: 'ともだちが ひっこしを てつだって くれました。', romaji: 'tomodachi ga hikkoshi o tetsudatte kuremashita.', vi: 'Bạn đã giúp tôi chuyển nhà.' },
+            { ja: '田中さんに 自転車を 直して もらいました。', kana: 'たなかさんに じてんしゃを なおして もらいました。', romaji: 'Tanaka-san ni jitensha o naoshite moraimashita.', vi: 'Tôi được anh Tanaka sửa xe đạp giúp.' },
+            { ja: '近所の 人が 駅まで 案内して くれました。', kana: 'きんじょの ひとが えきまで あんないして くれました。', romaji: 'kinjo no hito ga eki made annai shite kuremashita.', vi: 'Người hàng xóm đã dẫn tôi ra ga.' },
+            { ja: '母が お弁当を 作って くれました。', kana: 'ははが おべんとうを つくって くれました。', romaji: 'haha ga obentō o tsukutte kuremashita.', vi: 'Mẹ đã làm cơm hộp cho tôi.' },
+            { ja: '子どもを 公園へ 連れて 行って あげます。', kana: 'こどもを こうえんへ つれて いって あげます。', romaji: 'kodomo o kōen e tsurete itte agemasu.', vi: 'Tôi dẫn bọn trẻ đi công viên.' },
+          ],
+          reading: {
+            title: 'Ngày chuyển nhà',
+            text: '先週 ランさんは 引っ越しを しました。\nアンナさんが 手伝って くれました。\n田中さんに 車で 荷物を 運んで もらいました。\nランさんは お礼に 二人に ベトナム料理を 作って あげました。',
+            kana: 'せんしゅう ランさんは ひっこしを しました。\nアンナさんが てつだって くれました。\nたなかさんに くるまで にもつを はこんで もらいました。\nランさんは おれいに ふたりに ベトナムりょうりを つくって あげました。',
+            vi: 'Tuần trước Lan chuyển nhà.\nAnna đã giúp cô ấy.\nAnh Tanaka đã chở đồ giúp bằng ô tô.\nĐể cảm ơn, Lan đã nấu món Việt Nam cho hai người.',
+            questions: [
+              { q: 'Ai đã giúp Lan chuyển nhà?', options: ['Anna', 'Mẹ của Lan', 'Hàng xóm', 'Chị Suzuki'], answer: 0 },
+              { q: 'Anh Tanaka giúp Lan việc gì?', options: ['Chở đồ bằng ô tô', 'Dọn dẹp', 'Nấu ăn', 'Sửa xe đạp'], answer: 0 },
+              { q: 'Lan cảm ơn hai người bằng cách nào?', options: ['Nấu món Việt Nam', 'Tặng quà', 'Mời đi ăn nhà hàng', 'Gửi thư'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '友達が 引っ越しを 手伝って ___。', options: ['くれました', 'あげました', 'もらいました'], answer: 0, vi: 'Bạn đã giúp tôi chuyển nhà.' },
+              { q: '田中さん___ 自転車を 直して もらいました。', options: ['に', 'が', 'を'], answer: 0, vi: 'Tôi được anh Tanaka sửa xe đạp giúp.' },
+              { pick: true, options: ['母が お弁当を 作って くれました。', '母が お弁当を 作って もらいました。', '母に お弁当を 作って くれました。'], answer: 0, vi: 'Mẹ đã làm cơm hộp cho tôi.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Chia động từ sang thể て', before: '私は おばあさんの 荷物を ', after: ' あげました。', answer: '持って', reading: 'もって', hint: '(持ちます)', vi: 'Tôi đã mang đồ giúp cụ bà.' },
+              { type: 'correct', wrong: '近所の 人に 駅まで 案内して くれました。', answer: '近所の 人が 駅まで 案内して くれました。', kana: 'きんじょの ひとが えきまで あんないして くれました。', vi: 'Người hàng xóm đã dẫn tôi ra ga.' },
+            ],
+          },
+        },
+      ],
+    },
+
+    // ───────────────────────── BÀI 25 ─────────────────────────
+    {
+      id: 'b25', title: 'Nếu, dù…', titleEn: '〜たら・〜ても', icon: '🔀',
+      goal: 'Nói điều kiện với たら; nói "dù… vẫn…" với ても.',
+      lessons: [
+        {
+          id: 'b25l1', title: 'Nếu…, sau khi…', titleEn: '〜たら', icon: '🎟️',
+          goal: 'Dùng たら cho giả định và cho việc chắc chắn sẽ xảy ra.',
+          vocab: [
+            { ja: '宝くじ', kana: 'たからくじ', romaji: 'takarakuji', vi: 'xổ số', emoji: '🎟️' },
+            { ja: '当たります', kana: 'あたります', romaji: 'atarimasu', vi: 'trúng (thưởng)', emoji: '🎯' },
+            { ja: '着きます', kana: 'つきます', romaji: 'tsukimasu', vi: 'đến nơi', emoji: '📍' },
+            { ja: '連絡します', kana: 'れんらくします', romaji: 'renraku shimasu', vi: 'liên lạc', emoji: '📲' },
+            { ja: '卒業します', kana: 'そつぎょうします', romaji: 'sotsugyō shimasu', vi: 'tốt nghiệp', emoji: '🎓' },
+            { ja: '就職します', kana: 'しゅうしょくします', romaji: 'shūshoku shimasu', vi: 'đi làm, xin được việc', emoji: '💼' },
+            { ja: '留学します', kana: 'りゅうがくします', romaji: 'ryūgaku shimasu', vi: 'du học', emoji: '✈️' },
+            { ja: 'もし', romaji: 'moshi', vi: 'nếu, giả sử', emoji: '🤔' },
+            { ja: '億', kana: 'おく', romaji: 'oku', vi: 'trăm triệu', emoji: '💰' },
+            { ja: '世界', kana: 'せかい', romaji: 'sekai', vi: 'thế giới', emoji: '🌍' },
+            { ja: '田舎', kana: 'いなか', romaji: 'inaka', vi: 'quê, nông thôn', emoji: '🌾' },
+            { ja: '生活', kana: 'せいかつ', romaji: 'seikatsu', vi: 'cuộc sống, sinh hoạt', emoji: '🏡' },
+          ],
+          grammar: {
+            title: '〜たら',
+            points: [
+              '<b>(thể た) + ら</b>: nếu … thì – 降った<b>ら</b>, 安かった<b>ら</b>, 暇だった<b>ら</b>.',
+              'Giả định: <b>もし 〜たら</b> (nếu như …).',
+              'Việc chắc chắn sẽ xảy ra: 〜たら = sau khi / khi … xong – 駅に 着い<b>たら</b>、連絡して ください.',
+              'Khác với と (Bài 23): vế sau たら có thể là mong muốn, lời nhờ, ý định.',
+            ],
+            examples: [
+              { ja: 'もし 一億円 あったら、何を しますか。', kana: 'もし いちおくえん あったら、なにを しますか。', romaji: 'moshi ichioku en attara, nani o shimasu ka.', vi: 'Nếu có 100 triệu yên, bạn sẽ làm gì?' },
+              { ja: '留学したら、田舎の 生活も 見たいです。', kana: 'りゅうがくしたら、いなかの せいかつも みたいです。', romaji: 'ryūgaku shitara, inaka no seikatsu mo mitai desu.', vi: 'Khi đi du học, tôi cũng muốn xem cuộc sống ở nông thôn.' },
+            ],
+          },
+          sentences: [
+            { ja: 'もし 宝くじが 当たったら、世界旅行を したいです。', kana: 'もし たからくじが あたったら、せかいりょこうを したいです。', romaji: 'moshi takarakuji ga atattara, sekai ryokō o shitai desu.', vi: 'Nếu trúng xổ số, tôi muốn đi du lịch vòng quanh thế giới.' },
+            { ja: '駅に 着いたら、連絡して ください。', kana: 'えきに ついたら、れんらくして ください。', romaji: 'eki ni tsuitara, renraku shite kudasai.', vi: 'Đến ga thì liên lạc cho tôi nhé.' },
+            { ja: '大学を 卒業したら、日本で 就職したいです。', kana: 'だいがくを そつぎょうしたら、にほんで しゅうしょくしたいです。', romaji: 'daigaku o sotsugyō shitara, Nihon de shūshoku shitai desu.', vi: 'Tốt nghiệp đại học xong, tôi muốn đi làm ở Nhật.' },
+            { ja: '雨が 降ったら、行きません。', kana: 'あめが ふったら、いきません。', romaji: 'ame ga futtara, ikimasen.', vi: 'Nếu trời mưa thì tôi không đi.' },
+            { ja: '安かったら、買います。', kana: 'やすかったら、かいます。', romaji: 'yasukattara, kaimasu.', vi: 'Nếu rẻ thì tôi mua.' },
+            { ja: '暇だったら、田舎へ 帰りたいです。', kana: 'ひまだったら、いなかへ かえりたいです。', romaji: 'hima dattara, inaka e kaeritai desu.', vi: 'Nếu rảnh, tôi muốn về quê.' },
+          ],
+          reading: {
+            title: 'Nếu trúng xổ số',
+            text: '田中：もし 宝くじが 当たったら、何を しますか。\nラン：家族と 世界旅行を したいです。\n田中：いいですね。私は 田舎に 大きい 家を 買いたいです。\nラン：じゃ、宝くじが 当たったら、私を 招待して ください。',
+            kana: 'たなか：もし たからくじが あたったら、なにを しますか。\nラン：かぞくと せかいりょこうを したいです。\nたなか：いいですね。わたしは いなかに おおきい いえを かいたいです。\nラン：じゃ、たからくじが あたったら、わたしを しょうたいして ください。',
+            vi: 'Tanaka: Nếu trúng xổ số, em sẽ làm gì?\nLan: Em muốn cùng gia đình đi du lịch vòng quanh thế giới.\nTanaka: Hay nhỉ. Anh thì muốn mua một ngôi nhà lớn ở quê.\nLan: Vậy nếu anh trúng xổ số thì mời em đến chơi nhé.',
+            questions: [
+              { q: 'Nếu trúng xổ số, Lan muốn làm gì?', options: ['Du lịch thế giới cùng gia đình', 'Mua nhà', 'Mua ô tô', 'Đi du học'], answer: 0 },
+              { q: 'Tanaka muốn mua gì?', options: ['Ngôi nhà lớn ở quê', 'Ô tô', 'Đồng hồ', 'Máy ảnh'], answer: 0 },
+              { q: 'Lan nhờ Tanaka điều gì?', options: ['Mời Lan đến chơi', 'Cho Lan mượn tiền', 'Cùng đi du lịch', 'Mua vé số giúp'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '駅に 着い___、連絡して ください。', options: ['たら', 'ても', 'と'], answer: 0, vi: 'Đến ga thì liên lạc cho tôi nhé.' },
+              { q: '暇___ら、田舎へ 帰りたいです。', options: ['だった', 'かった', 'な'], answer: 0, vi: 'Nếu rảnh, tôi muốn về quê.' },
+              { pick: true, options: ['安かったら、買います。', '安いだったら、買います。', '安くたら、買います。'], answer: 0, vi: 'Nếu rẻ thì tôi mua.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Chia sang thể たら', before: '雨が ', after: '、行きません。', answer: '降ったら', reading: 'ふったら', hint: '(降ります)', vi: 'Nếu trời mưa thì tôi không đi.' },
+              { type: 'correct', wrong: '大学を 卒業すったら、日本で 就職したいです。', answer: '大学を 卒業したら、日本で 就職したいです。', kana: 'だいがくを そつぎょうしたら、にほんで しゅうしょくしたいです。', vi: 'Tốt nghiệp đại học xong, tôi muốn đi làm ở Nhật.' },
+            ],
+          },
+        },
+        {
+          id: 'b25l2', title: 'Dù… vẫn…', titleEn: '〜ても', icon: '💪',
+          goal: 'Dùng ても để nói kết quả trái với mong đợi.',
+          vocab: [
+            { ja: '考えます', kana: 'かんがえます', romaji: 'kangaemasu', vi: 'suy nghĩ', emoji: '🤔' },
+            { ja: '諦めます', kana: 'あきらめます', romaji: 'akiramemasu', vi: 'bỏ cuộc, từ bỏ', emoji: '🏳️' },
+            { ja: '頑張ります', kana: 'がんばります', romaji: 'ganbarimasu', vi: 'cố gắng', emoji: '💪' },
+            { ja: '失敗します', kana: 'しっぱいします', romaji: 'shippai shimasu', vi: 'thất bại', emoji: '❌' },
+            { ja: '答え', kana: 'こたえ', romaji: 'kotae', vi: 'câu trả lời, đáp án', emoji: '✅' },
+            { ja: '問題', kana: 'もんだい', romaji: 'mondai', vi: 'vấn đề, câu hỏi', emoji: '❓' },
+            { ja: '夢', kana: 'ゆめ', romaji: 'yume', vi: 'giấc mơ, ước mơ', emoji: '🌠' },
+            { ja: '意味', kana: 'いみ', romaji: 'imi', vi: 'ý nghĩa', emoji: '💡' },
+            { ja: '調べます', kana: 'しらべます', romaji: 'shirabemasu', vi: 'tra cứu, tìm hiểu', emoji: '🔎' },
+            { ja: '何度も', kana: 'なんども', romaji: 'nando mo', vi: 'nhiều lần', emoji: '🔁' },
+            { ja: '最後まで', kana: 'さいごまで', romaji: 'saigo made', vi: 'đến cùng', emoji: '🏁' },
+            { ja: '自分', kana: 'じぶん', romaji: 'jibun', vi: 'bản thân, tự mình', emoji: '🙋' },
+          ],
+          grammar: {
+            title: '〜ても',
+            points: [
+              '<b>V て + も</b>, <b>Adj い → くても</b>, <b>Adj な / N + でも</b>: dù … vẫn … (kết quả trái với mong đợi).',
+              '<b>いくら / 何度 〜ても</b>: dù bao nhiêu / dù bao nhiêu lần … đi nữa.',
+              'So sánh: <b>〜たら</b> (nếu … thì) – <b>〜ても</b> (dù … vẫn).',
+            ],
+            examples: [
+              { ja: '問題が あっても、自分で 考えます。', kana: 'もんだいが あっても、じぶんで かんがえます。', romaji: 'mondai ga atte mo, jibun de kangaemasu.', vi: 'Dù có vấn đề, tôi vẫn tự mình suy nghĩ.' },
+              { ja: '何度も 練習しました。', kana: 'なんども れんしゅうしました。', romaji: 'nando mo renshū shimashita.', vi: 'Tôi đã luyện tập nhiều lần.' },
+            ],
+          },
+          sentences: [
+            { ja: 'いくら 考えても、答えが わかりません。', kana: 'いくら かんがえても、こたえが わかりません。', romaji: 'ikura kangaete mo, kotae ga wakarimasen.', vi: 'Dù nghĩ bao nhiêu, tôi cũng không ra câu trả lời.' },
+            { ja: '何度 失敗しても、諦めません。', kana: 'なんど しっぱいしても、あきらめません。', romaji: 'nando shippai shite mo, akiramemasen.', vi: 'Dù thất bại bao nhiêu lần, tôi cũng không bỏ cuộc.' },
+            { ja: '雨が 降っても、試合は あります。', kana: 'あめが ふっても、しあいは あります。', romaji: 'ame ga futte mo, shiai wa arimasu.', vi: 'Dù trời mưa, trận đấu vẫn diễn ra.' },
+            { ja: '辞書で 調べても、意味が わかりません。', kana: 'じしょで しらべても、いみが わかりません。', romaji: 'jisho de shirabete mo, imi ga wakarimasen.', vi: 'Dù tra từ điển, tôi vẫn không hiểu nghĩa.' },
+            { ja: '高くても、この カメラが ほしいです。', kana: 'たかくても、この カメラが ほしいです。', romaji: 'takakute mo, kono kamera ga hoshii desu.', vi: 'Dù đắt, tôi vẫn muốn chiếc máy ảnh này.' },
+            { ja: '大変でも、最後まで 頑張ります。', kana: 'たいへんでも、さいごまで がんばります。', romaji: 'taihen demo, saigo made ganbarimasu.', vi: 'Dù vất vả, tôi sẽ cố gắng đến cùng.' },
+          ],
+          reading: {
+            title: 'Kỳ thi năng lực tiếng Nhật',
+            text: 'ランさんの 夢は 日本の 会社で 働く ことです。\nそれで 日本語能力試験を 受けます。\n漢字は 難しくて、何度 練習しても 忘れます。\nでも ランさんは 諦めません。最後まで 頑張ります。',
+            kana: 'ランさんの ゆめは にほんの かいしゃで はたらく ことです。\nそれで にほんごのうりょくしけんを うけます。\nかんじは むずかしくて、なんど れんしゅうしても わすれます。\nでも ランさんは あきらめません。さいごまで がんばります。',
+            vi: 'Ước mơ của Lan là làm việc ở một công ty Nhật.\nVì vậy cô ấy sẽ thi năng lực tiếng Nhật.\nChữ Hán khó, luyện bao nhiêu lần cô ấy vẫn quên.\nNhưng Lan không bỏ cuộc. Cô ấy sẽ cố gắng đến cùng.',
+            questions: [
+              { q: 'Ước mơ của Lan là gì?', options: ['Làm việc ở công ty Nhật', 'Đi du lịch thế giới', 'Làm giáo viên', 'Mở nhà hàng'], answer: 0 },
+              { q: 'Phần nào khó với Lan?', options: ['Chữ Hán', 'Nghe', 'Ngữ pháp', 'Nói'], answer: 0 },
+              { q: 'Lan sẽ làm gì?', options: ['Cố gắng đến cùng', 'Bỏ cuộc', 'Đổi kỳ thi', 'Về nước'], answer: 0 },
+            ],
+          },
+          quiz: {
+            mcq: [
+              { q: '雨が 降っ___、試合は あります。', options: ['ても', 'たら', 'て'], answer: 0, vi: 'Dù trời mưa, trận đấu vẫn diễn ra.' },
+              { q: '高く___、この カメラが ほしいです。', options: ['ても', 'たら', 'でも'], answer: 0, vi: 'Dù đắt, tôi vẫn muốn chiếc máy ảnh này.' },
+              { pick: true, options: ['大変でも、最後まで 頑張ります。', '大変くても、最後まで 頑張ります。', '大変だても、最後まで 頑張ります。'], answer: 0, vi: 'Dù vất vả, tôi sẽ cố gắng đến cùng.' },
+            ],
+            write: [
+              { type: 'form', prompt: 'Tự luận · Chia sang thể ても', before: '辞書で ', after: '、意味が わかりません。', answer: '調べても', reading: 'しらべても', hint: '(調べます)', vi: 'Dù tra từ điển, tôi vẫn không hiểu nghĩa.' },
+              { type: 'correct', wrong: 'いくら 考えたら、答えが わかりません。', answer: 'いくら 考えても、答えが わかりません。', kana: 'いくら かんがえても、こたえが わかりません。', vi: 'Dù nghĩ bao nhiêu, tôi cũng không ra câu trả lời.' },
             ],
           },
         },

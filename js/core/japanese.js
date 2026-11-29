@@ -117,7 +117,8 @@ window.LEA = window.LEA || {};
 
   /** The way a kana sentence sounds: phrase-final は / へ / を read wa / e / o. */
   function spoken(kana) {
-    return String(kana || '').split(/([\s　。、！？!?]+)/).map(function (chunk) {
+    // Phrase boundaries: spaces, punctuation and quotation brackets (社長は「…」と).
+    return String(kana || '').split(/([\s　。、！？!?「」『』（）()]+)/).map(function (chunk) {
       return chunk.replace(/は$/, 'わ').replace(/へ$/, 'え').replace(/を$/, 'お');
     }).join('');
   }
