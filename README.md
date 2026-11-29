@@ -3,7 +3,7 @@
 Website học ngoại ngữ cho người Việt, giao diện tiếng Việt, theme "góc học tập" ấm áp (kem – đất nung – tím lavender), có chế độ sáng/tối và hiệu ứng mưa nhẹ.
 Hai khoá học, đều luyện đủ 4 kỹ năng **Nghe – Nói – Đọc – Viết**:
 - **Tiếng Anh từ con số 0 đến B2** – 4 cấp, 40 chặng, 80 bài.
-- **Tiếng Nhật sơ cấp (N5 → N4)** – theo trình tự ngữ pháp Minna no Nihongo (50 bài), có bảng chữ Hiragana / Katakana; hiện có Bài 1 – 15.
+- **Tiếng Nhật (N5 → N3)** – Bài 1 – 50 theo trình tự ngữ pháp Minna no Nihongo (N5 → N4), Bài 51 – 70 là ngữ pháp Trung cấp N3; có bảng chữ Hiragana / Katakana; hiện có Bài 1 – 20.
 
 Web tĩnh thuần HTML/CSS/JS, không cần build, không cần cài thư viện.
 
@@ -56,7 +56,7 @@ Mỗi bài gồm: **Từ vựng** (12 từ, IPA, phát âm – tổng 960 từ) 
 
 ## Khoá tiếng Nhật
 
-Dữ liệu ở `data/ja.js` (`script: 'ja'`). Mỗi "Bài" theo trình tự ngữ pháp của Minna no Nihongo là một chặng gồm 2 bài học; hội thoại, câu ví dụ và nhân vật là nội dung tự biên soạn (không chép từ sách). Giáo trình liệt kê đủ 50 bài, các bài chưa có nội dung hiện "Sắp có".
+Dữ liệu ở `data/ja.js` (`script: 'ja'`). Mỗi "Bài" theo trình tự ngữ pháp của Minna no Nihongo là một chặng gồm 2 bài học; hội thoại, câu ví dụ và nhân vật là nội dung tự biên soạn (không chép từ sách). Giáo trình liệt kê đủ 70 bài (Bài 51 – 70 là ngữ pháp Trung cấp N3, nội dung tự biên soạn), các bài chưa có nội dung hiện "Sắp có".
 
 - **Bảng chữ kana** (`#/alphabet/hira`, `#/alphabet/kata`): âm cơ bản, âm đục, âm ghép; bấm để nghe; bài luyện nhận mặt chữ.
 - Mỗi mục viết dạng `{ ja, kana, romaji, vi }`; câu viết cách theo cụm từ như sách sơ cấp (`私は 学生です。`) để có bài sắp xếp câu và điền trợ từ. Câu có kanji luôn hiện kèm cách đọc kana · romaji.
@@ -87,7 +87,7 @@ js/core/japanese.js      Romaji → kana, chấm đáp án tiếng Nhật
 js/ui/rain.js            Hiệu ứng mưa nhẹ (tuỳ chọn)
 js/app.js                Router + các trang
 data/en.js               Khoá tiếng Anh (en-a2/b1/b2.js: cấp 2–4, en-pron.js: phát âm, en-talk.js: giao tiếp)
-data/ja.js               Khoá tiếng Nhật (kana, giáo trình 50 bài, Bài 1–15)
+data/ja.js               Khoá tiếng Nhật (kana, giáo trình 70 bài N5 → N3, Bài 1–20)
 tools/serve.js           Server tĩnh
 tools/validate.js        Kiểm tra dữ liệu khoá học
 ```
