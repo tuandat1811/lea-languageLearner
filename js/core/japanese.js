@@ -107,6 +107,14 @@ window.LEA = window.LEA || {};
     return out;
   }
 
+  /**
+   * Romaji answers only: "ti" / "di" mean ティ / ディ in loanwords (pātī) but ち / ぢ in
+   * kunrei romaji, so both readings are treated as one, together with long vowels.
+   */
+  function latinCanon(h) {
+    return longVowels(h).replace(/てぃ/g, 'ち').replace(/でぃ/g, 'ぢ');
+  }
+
   /** The way a kana sentence sounds: phrase-final は / へ / を read wa / e / o. */
   function spoken(kana) {
     return String(kana || '').split(/([\s　。、！？!?]+)/).map(function (chunk) {
@@ -127,12 +135,12 @@ window.LEA = window.LEA || {};
     if (!raw) return { ok: false, exact: false };
     var latin = LATIN.test(raw) && !KANJI.test(raw);
     // Romaji is converted before spaces are removed: "hon o" is ほん お, not ほの.
-    var got = latin ? longVowels(kataToHira(strip(romajiToHira(raw)))) : kataToHira(strip(raw));
+    var got = latin ? latinCanon(kataToHira(strip(romajiToHira(raw)))) : kataToHira(strip(raw));
     for (var i = 0; i < answers.length; i++) {
       var ans = answers[i];
       var reading = (readings && readings[ans]) || ans;
       if (latin) {
-        var forms = [reading, spoken(reading)].map(function (r) { return longVowels(kataToHira(strip(r))); });
+        var forms = [reading, spoken(reading)].map(function (r) { return latinCanon(kataToHira(strip(r))); });
         if (forms.indexOf(got) >= 0) return { ok: true, exact: true };
       } else if (got === kataToHira(strip(ans)) || got === kataToHira(strip(reading))) {
         return { ok: true, exact: true };
