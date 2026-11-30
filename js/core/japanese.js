@@ -112,7 +112,8 @@ window.LEA = window.LEA || {};
    * kunrei romaji, so both readings are treated as one, together with long vowels.
    */
   function latinCanon(h) {
-    return longVowels(h).replace(/てぃ/g, 'ち').replace(/でぃ/g, 'ぢ');
+    // Hepburn writes づ / ぢ as zu / ji (katazukemasu), so they match ず / じ here.
+    return longVowels(h).replace(/てぃ/g, 'ち').replace(/でぃ/g, 'ぢ').replace(/づ/g, 'ず').replace(/ぢ/g, 'じ');
   }
 
   /** The way a kana sentence sounds: phrase-final は / へ / を read wa / e / o. */
