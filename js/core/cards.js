@@ -82,9 +82,27 @@
   // ---------- examples ----------
   function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
+  /**
+   * Regex source for an English word or phrase with common inflections on each word:
+   * -s/-es/-ed/-d/-ing, y → ies/ied ("memory" → "memories"), and "be" → is/are/was…,
+   * so "look after" matches "looked after" and "be good at" matches "is good at".
+   */
+  function wordPattern(word) {
+    return word.split(/\s+/).map(function (w) {
+      if (/^be$/i.test(w)) return '(?:be|am|is|are|was|were|been|being)';
+      if (/[^aeiou]y$/i.test(w)) return escRe(w.slice(0, -1)) + '(?:ies|ied|y(?:s|ed|ing)?)';
+      // hope → hoping, procrastinate → procrastinating
+      if (/[^aeiou]e$/i.test(w)) return escRe(w.slice(0, -1)) + '(?:e[sd]?|ing)';
+      // chat → chatting, plan → planned
+      var dbl = /[^aeiou][aeiou]([bdgmnprt])$/i.exec(w);
+      if (dbl) return escRe(w) + '(?:s|es|ed|ing|' + dbl[1] + '(?:ed|ing))?';
+      return escRe(w) + '(?:s|es|ed|d|ing)?';
+    }).join('\\s+');
+  }
+
   function matcher(c, word) {
     if (c.script === 'ja') return function (text) { return text.indexOf(word) >= 0; };
-    var re = new RegExp('(^|[^\\p{L}])' + escRe(word) + '(s|es|ed|d|ing)?(?=$|[^\\p{L}])', 'iu');
+    var re = new RegExp('(^|[^\\p{L}])' + wordPattern(word) + '(?=$|[^\\p{L}])', 'iu');
     return function (text) { return re.test(text); };
   }
 
@@ -135,7 +153,7 @@
       var w = esc(word), i = safe.indexOf(w);
       return i < 0 ? safe : safe.slice(0, i) + '<b>' + w + '</b>' + safe.slice(i + w.length);
     }
-    var re = new RegExp('(^|[^\\p{L}])(' + escRe(esc(word)) + '(?:s|es|ed|d|ing)?)(?=$|[^\\p{L}])', 'iu');
+    var re = new RegExp('(^|[^\\p{L}])(' + wordPattern(esc(word)) + ')(?=$|[^\\p{L}])', 'iu');
     return safe.replace(re, '$1<b>$2</b>');
   }
 
@@ -251,6 +269,7 @@
     },
     isDue: isDue,
     exampleFor: exampleFor,
+    wordPattern: wordPattern,
     highlight: highlight,
     cardsOf: cardsOf,
     reviewDeck: reviewDeck,

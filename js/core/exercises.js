@@ -175,10 +175,36 @@
     return { type: 'order', vi: sentence.vi, tiles: shuffle(tiles), answer: sentence.en, alts: sentence.alts || [] };
   }
 
+  /**
+   * Words to practise: when the lesson has advanced words (English Levels 2–4), about half
+   * of the picks are advanced so they get as much practice as the basic ones.
+   */
+  function pickVocab(course, lesson, n) {
+    var adv = lesson.vocab.filter(function (v) { return v.adv; });
+    if (isJa(course) || !adv.length) return sample(lesson.vocab, n);
+    var basic = lesson.vocab.filter(function (v) { return !v.adv; });
+    var k = Math.min(adv.length, Math.ceil(n / 2));
+    return shuffle(sample(adv, k).concat(sample(basic, n - k)));
+  }
+
+  /** Type the word (in the form used) into its usage example; null when there is none. */
+  function makeVocabCloze(course, lesson, v) {
+    if (isJa(course) || !L.cards) return null;
+    var ex = L.cards.exampleFor(course, lesson, v);
+    if (!ex) return null;
+    var m = new RegExp('(^|[^\\p{L}])(' + L.cards.wordPattern(v.en) + ')(?=$|[^\\p{L}])', 'iu').exec(ex.en);
+    if (!m) return null;
+    var start = m.index + m[1].length;
+    return {
+      type: 'fill', prompt: '✍️ Điền từ vựng còn thiếu vào câu (đúng dạng của từ)', vi: ex.vi,
+      before: ex.en.slice(0, start), after: ex.en.slice(start + m[2].length), answer: m[2], hint: v.vi,
+    };
+  }
+
   var builders = {
     listening: function (course, lesson) {
       var ex = [];
-      sample(lesson.vocab, 3).forEach(function (v) {
+      pickVocab(course, lesson, 3).forEach(function (v) {
         var o = options(v.vi, viPool(course, lesson, v.vi));
         ex.push({ type: 'listen_choose', audio: v.en, options: o.options, answer: o.answer, reveal: v.en + ' = ' + v.vi });
       });
@@ -187,7 +213,7 @@
         var o = options(s.en, enSentencePool(course, lesson));
         ex.push({ type: 'listen_pick', audio: s.en, options: o.options, answer: o.answer, reveal: s.en + ' — ' + s.vi });
       });
-      var w = sample(lesson.vocab, 1)[0];
+      var w = pickVocab(course, lesson, 1)[0];
       ex.push({ type: 'dictation', audio: w.en, answers: [w.en], vi: w.vi });
       var shortest = sents.slice(2).sort(function (a, b) { return a.en.length - b.en.length; })[0];
       ex.push({ type: 'dictation', audio: shortest.en, answers: [shortest.en].concat(shortest.alts || []), vi: shortest.vi });
@@ -196,7 +222,7 @@
 
     speaking: function (course, lesson) {
       var ex = [];
-      sample(lesson.vocab, 3).forEach(function (v) {
+      pickVocab(course, lesson, 3).forEach(function (v) {
         ex.push({ type: 'speak', text: v.en, ipa: v.ipa, vi: v.vi, answers: [v.en] });
       });
       var sents = sample(lesson.sentences, 3);
@@ -209,7 +235,7 @@
 
     reading: function (course, lesson) {
       var ex = [];
-      ex.push({ type: 'match', pairs: sample(lesson.vocab, 5).map(function (v) { return { en: v.en, vi: v.vi }; }) });
+      ex.push({ type: 'match', pairs: pickVocab(course, lesson, 5).map(function (v) { return { en: v.en, vi: v.vi }; }) });
       sample(lesson.sentences, 2).forEach(function (s) {
         var pool = lesson.sentences.map(function (x) { return x.vi; });
         var o = options(s.vi, pool);
@@ -229,9 +255,20 @@
 
     writing: function (course, lesson) {
       var ex = [];
-      sample(lesson.vocab, 2).forEach(function (v) {
-        ex.push({ type: 'translate', vi: v.vi, answers: [v.en].concat(v.alts || []), hint: v.emoji || '' });
-      });
+      if (isJa(course)) {
+        sample(lesson.vocab, 2).forEach(function (v) {
+          ex.push({ type: 'translate', vi: v.vi, answers: [v.en].concat(v.alts || []), hint: v.emoji || '' });
+        });
+      } else {
+        // English: recall a word from its meaning alone (no emoji clue), then type two
+        // words into their usage examples, in the form the sentence needs.
+        var words = pickVocab(course, lesson, 3);
+        ex.push({ type: 'translate', vi: words[0].vi, answers: [words[0].en].concat(words[0].alts || []) });
+        words.slice(1).forEach(function (v) {
+          var cl = makeVocabCloze(course, lesson, v);
+          ex.push(cl || { type: 'translate', vi: v.vi, answers: [v.en].concat(v.alts || []) });
+        });
+      }
       var sents = shuffle(lesson.sentences);
       sents.slice(0, 2).forEach(function (s) { ex.push(makeOrder(s, lesson)); });
       // Two fill-in-the-blank sentences (Japanese: only sentences that contain a lesson word).

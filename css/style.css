@@ -835,3 +835,7 @@ body.in-practice .site-footer { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.vocab-adv-title { margin: 22px 0 4px; font-family: var(--display); color: var(--gold); }
+.vocab-card.adv { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--card) 40%); }
+.vocab-card.adv .vocab-en { color: #9a6410; }
+[data-theme="dark"] .vocab-card.adv .vocab-en { color: var(--gold); }

@@ -128,6 +128,14 @@ window.LEA = window.LEA || {};
       course.pronunciation.forEach(function (p, i) { p.order = i; course.pronById[p.id] = p; });
     }
     index(course);
+    if (extra.vocabPlus) {
+      // Advanced words added to existing lessons: { lessonId: [{ en, ipa, vi, emoji, ex: { en, vi } }] }.
+      Object.keys(extra.vocabPlus).forEach(function (id) {
+        var lesson = course.lessonById[id];
+        if (!lesson) throw new Error('vocabPlus: unknown lesson ' + id);
+        extra.vocabPlus[id].forEach(function (v) { v.adv = true; lesson.vocab.push(v); });
+      });
+    }
   };
 
   L.getCourse = function (code) {

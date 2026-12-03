@@ -235,6 +235,15 @@ for (const code of L.languageOrder) {
       if (!L.cards.exampleFor(c, l, v)) { missing++; if (code === 'en') fail(`${code}/${l.id}: no example for "${v.en}"`); }
     }
   }
+  // Advanced words: unique across the course, with ipa, emoji and an example that contains them.
+  const seenWords = {};
+  for (const l of c.lessonList) for (const v of l.vocab) {
+    const k = v.en.toLowerCase();
+    if (seenWords[k]) fail(`${code}/${l.id}: "${v.en}" already in ${seenWords[k]}`); else seenWords[k] = l.id;
+    if (!v.adv) continue;
+    if (!v.ipa || !v.emoji || !v.ex || !v.ex.en || !v.ex.vi) fail(`${code}/${l.id}: advanced word "${v.en}" needs ipa, emoji and ex`);
+    else if (!L.cards.highlight(c, v.ex.en, v.en, (s) => s).includes('<b>')) fail(`${code}/${l.id}: example for "${v.en}" does not contain the word`);
+  }
   for (const [w, ex] of Object.entries(c.examples || {})) {
     if (!words.has(w)) fail(`${code}: example for unknown word "${w}"`);
     else if (!ex.en || !ex.vi) fail(`${code}: example for "${w}" needs en and vi`);

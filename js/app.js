@@ -729,15 +729,18 @@
     var unit = c.units[lesson.unitIndex];
     store.markLearned(lesson.id);
 
-    var vocab = lesson.vocab.map(function (v) {
-      return '<div class="vocab-card">' + statusChip(v.en) +
+    var advWords = lesson.vocab.filter(function (v) { return v.adv; });
+    var vocab = lesson.vocab.filter(function (v) { return !v.adv; }).map(vocabCard).join('');
+    var vocabAdv = advWords.map(vocabCard).join('');
+    function vocabCard(v) {
+      return '<div class="vocab-card' + (v.adv ? ' adv' : '') + '">' + statusChip(v.en) +
         '<div class="vocab-emoji">' + (v.emoji || '✨') + '</div>' +
         '<div class="vocab-en">' + esc(v.en) + '</div>' +
         '<div class="vocab-ipa">' + esc(v.ipa || '') + '</div>' +
         '<div class="vocab-vi">' + esc(v.vi) + '</div>' +
         '<div class="vocab-actions">' + speakBtn(v.en, { slow: true }) + '</div>' +
         cardExample(c, L.cards.exampleFor(c, lesson, v), v.en) + '</div>';
-    }).join('');
+    }
     var cardsDue = L.cards.lessonDeck(c, lesson).queue.length;
 
     var g = lesson.grammar;
@@ -801,6 +804,9 @@
           '<span class="muted">' + (cardsDue ? cardsDue + ' thẻ cần học' : 'Đã học hết thẻ của bài – có thể ôn lướt') + ' · lật thẻ, tự nhớ rồi tự chấm như Anki</span></div>' +
         '<p class="muted">Bấm 🔊 để nghe, 🐢 để nghe chậm. Mỗi từ có câu ví dụ cách dùng – hãy đọc to theo!</p>' +
         '<div class="vocab-grid">' + vocab + '</div>' +
+        (advWords.length ? '<h3 class="vocab-adv-title">⭐ Từ vựng nâng cao (' + advWords.length + ' từ)</h3>' +
+          '<p class="muted">Từ và cụm từ khó hơn cùng chủ đề: cụm động từ, kết hợp từ thường gặp, từ ở cấp độ cao hơn. Chúng cũng có trong thẻ từ vựng và bài tập.</p>' +
+          '<div class="vocab-grid">' + vocabAdv + '</div>' : '') +
         '<p class="center"><button class="btn btn-green" data-goto="grammar">Tiếp: Ngữ pháp →</button></p></section>' +
 
       '<section class="tab-panel panel" data-panel="grammar" hidden><h2>📐 ' + esc(g.title) + '</h2>' + grammar +
