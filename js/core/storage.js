@@ -5,7 +5,10 @@
 
   function defaults() {
     return {
-      settings: { lang: 'en', rate: 0.85, voice: '', theme: 'light', rain: false, unlockAll: false, pace: 'standard' },
+      settings: {
+        lang: 'en', rate: 0.85, voice: '', theme: 'light', rain: false, unlockAll: false, pace: 'standard',
+        newPerDay: 20, cardDir: 'forward', cardAutoplay: true,
+      },
       xp: 0,
       streak: { count: 0, last: '' },
       progress: {},
@@ -148,22 +151,28 @@
       return (state.streak.last === t || state.streak.last === yStr) ? state.streak.count : 0;
     },
 
-    // --- Spaced repetition (Leitner boxes) for the review page ---
-    srsIntervals: [0, 1, 2, 4, 7, 15],
-    srsItem: function (word) {
+    // --- Flashcards (scheduling lives in js/core/cards.js) ---
+    /** Raw scheduling state of a card, or null if the card is new. */
+    cardGet: function (key) {
       var p = langProgress();
-      return p.srs[word] || { box: 0, due: '' };
+      return (p.srs && p.srs[key]) || null;
     },
-    srsAnswer: function (word, remembered) {
+    cardSet: function (key, card) {
       var p = langProgress();
-      var item = p.srs[word] || { box: 0, due: '' };
-      item.box = remembered ? Math.min(item.box + 1, 5) : 1;
-      var d = new Date();
-      d.setDate(d.getDate() + this.srsIntervals[item.box]);
-      item.due = d.toISOString().slice(0, 10);
-      p.srs[word] = item;
-      if (remembered) state.xp += 2;
-      this.touchStreak();
+      p.srs = p.srs || {};
+      p.srs[key] = card;
+      save();
+    },
+    allCards: function () { return langProgress().srs || {}; },
+    /** New cards introduced today (for the daily new-card limit). */
+    newSeenToday: function () {
+      var p = langProgress();
+      return p.cardsDay && p.cardsDay.date === today() ? p.cardsDay.newSeen : 0;
+    },
+    countNewSeen: function () {
+      var p = langProgress();
+      if (!p.cardsDay || p.cardsDay.date !== today()) p.cardsDay = { date: today(), newSeen: 0 };
+      p.cardsDay.newSeen++;
       save();
     },
 

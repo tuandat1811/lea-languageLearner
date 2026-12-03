@@ -118,6 +118,10 @@ window.LEA = window.LEA || {};
         course.talk[unitId] = t;
       });
     }
+    if (extra.examples) {
+      // Usage examples for flashcards, keyed by the word: { word: { en, vi } }.
+      course.examples = Object.assign({}, course.examples || {}, extra.examples);
+    }
     if (extra.pronunciation) {
       course.pronunciation = (course.pronunciation || []).concat(extra.pronunciation);
       course.pronById = {};

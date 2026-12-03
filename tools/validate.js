@@ -13,7 +13,7 @@ sandbox.window = sandbox;
 sandbox.LEA = undefined;
 vm.createContext(sandbox);
 const load = (f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
-['js/core/registry.js', 'js/core/storage.js', 'js/core/japanese.js', 'js/core/exercises.js'].forEach(load);
+['js/core/registry.js', 'js/core/storage.js', 'js/core/japanese.js', 'js/core/exercises.js', 'js/core/cards.js'].forEach(load);
 // Base course files (en.js) must load before their extensions (en-a2.js).
 fs.readdirSync(path.join(root, 'data')).filter((f) => f.endsWith('.js'))
   .sort((a, b) => (a.includes('-') - b.includes('-')) || a.localeCompare(b))
@@ -221,6 +221,37 @@ for (const code of L.languageOrder) {
     }
   }
   console.log(`${c.flag} ${c.name}: ${c.tests.length} grammar tests`);
+}
+
+// Flashcards: every English word needs a usage example; examples written for cards must
+// belong to a word and contain it. Japanese gaps are only reported.
+for (const code of L.languageOrder) {
+  const c = L.languages[code];
+  const words = new Set();
+  let missing = 0;
+  for (const l of c.lessonList) {
+    for (const v of l.vocab) {
+      words.add(v.en);
+      if (!L.cards.exampleFor(c, l, v)) { missing++; if (code === 'en') fail(`${code}/${l.id}: no example for "${v.en}"`); }
+    }
+  }
+  for (const [w, ex] of Object.entries(c.examples || {})) {
+    if (!words.has(w)) fail(`${code}: example for unknown word "${w}"`);
+    else if (!ex.en || !ex.vi) fail(`${code}: example for "${w}" needs en and vi`);
+    else if (!L.cards.highlight(c, ex.en, w, (s) => s).includes('<b>')) fail(`${code}: example for "${w}" does not contain the word`);
+  }
+  console.log(`${c.flag} ${c.name}: ${words.size - missing}/${words.size} words have a usage example` + (missing && code !== 'en' ? ` (${missing} without – not required yet)` : ''));
+}
+// Scheduler sanity: new → 1 min → 10 min → 1 day → grows; a lapse goes back to learning.
+{
+  const S = L.cards.schedule, now = Date.now(), MIN = 60000, DAY = 86400000;
+  let s = S(null, 3, now);
+  if (s.ivl !== 0 || s.due - now !== 10 * MIN) fail('cards: new card "Được" should wait 10 min');
+  s = S(s, 3, now); if (s.ivl !== 1) fail('cards: second "Được" should graduate to 1 day');
+  s = S(s, 3, now); if (s.ivl < 2) fail('cards: review interval should grow');
+  const e = S(s, 4, now); if (e.ivl <= S(s, 3, now).ivl) fail('cards: "Dễ" should beat "Được"');
+  const lapse = S(s, 1, now); if (lapse.ivl !== 0 || lapse.lapses !== 1) fail('cards: "Học lại" should relearn');
+  if (S(null, 4, now).ivl !== 4) fail('cards: new card "Dễ" should give 4 days');
 }
 
 console.log(errors ? `\n${errors} problem(s) found.` : '\n✓ All checks passed.');

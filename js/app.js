@@ -105,14 +105,7 @@
   }
 
   function dueReviewCount(c) {
-    var today = new Date().toISOString().slice(0, 10);
-    var n = 0;
-    c.lessonList.forEach(function (l) {
-      var lp = store.peekLesson(l.id);
-      if (!lp.learned && !Object.keys(lp.skills).length) return;
-      l.vocab.forEach(function (w) { var it = store.srsItem(w.en); if (!it.due || it.due <= today) n++; });
-    });
-    return n;
+    return L.cards.dueToday(c);
   }
 
   function unitProgress(c, unit) {
@@ -214,7 +207,7 @@
       : 'Đã học xong các bài hiện có 🎉';
     return '<section class="plan-strip">' +
       '<div class="plan-item"><span class="plan-label">📌 Hôm nay</span><span>' + todo + '</span></div>' +
-      '<div class="plan-item"><span class="plan-label">🔁 Ôn tập</span><span>' + (review ? '<a href="#/review">' + review + ' từ cần ôn</a>' : 'Không có từ cần ôn') + '</span></div>' +
+      '<div class="plan-item"><span class="plan-label">🔁 Ôn tập</span><span>' + (review ? '<a href="#/review">' + review + ' thẻ từ vựng cần học</a>' : 'Không có thẻ cần ôn') + '</span></div>' +
       '<div class="plan-item"><span class="plan-label">' + p.pace.icon + ' ' + esc(p.pace.name) + '</span><span>' + finishTxt + ' · <a href="#/syllabus">đổi kế hoạch</a></span></div>' +
       '</section>';
   }
@@ -737,13 +730,15 @@
     store.markLearned(lesson.id);
 
     var vocab = lesson.vocab.map(function (v) {
-      return '<div class="vocab-card">' +
+      return '<div class="vocab-card">' + statusChip(v.en) +
         '<div class="vocab-emoji">' + (v.emoji || '✨') + '</div>' +
         '<div class="vocab-en">' + esc(v.en) + '</div>' +
         '<div class="vocab-ipa">' + esc(v.ipa || '') + '</div>' +
         '<div class="vocab-vi">' + esc(v.vi) + '</div>' +
-        '<div class="vocab-actions">' + speakBtn(v.en, { slow: true }) + '</div></div>';
+        '<div class="vocab-actions">' + speakBtn(v.en, { slow: true }) + '</div>' +
+        cardExample(c, L.cards.exampleFor(c, lesson, v), v.en) + '</div>';
     }).join('');
+    var cardsDue = L.cards.lessonDeck(c, lesson).queue.length;
 
     var g = lesson.grammar;
     var grammar = '<ul class="grammar-points">' + g.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
@@ -802,7 +797,9 @@
       '</nav>' +
 
       '<section class="tab-panel panel" data-panel="vocab"><h2>📚 Từ vựng (' + lesson.vocab.length + ' từ)</h2>' +
-        '<p class="muted">Bấm 🔊 để nghe, 🐢 để nghe chậm. Hãy đọc to theo từng từ!</p>' +
+        '<div class="vocab-deck-cta"><a class="btn btn-red" href="#/cards/' + lesson.id + '">🃏 Học bằng thẻ</a>' +
+          '<span class="muted">' + (cardsDue ? cardsDue + ' thẻ cần học' : 'Đã học hết thẻ của bài – có thể ôn lướt') + ' · lật thẻ, tự nhớ rồi tự chấm như Anki</span></div>' +
+        '<p class="muted">Bấm 🔊 để nghe, 🐢 để nghe chậm. Mỗi từ có câu ví dụ cách dùng – hãy đọc to theo!</p>' +
         '<div class="vocab-grid">' + vocab + '</div>' +
         '<p class="center"><button class="btn btn-green" data-goto="grammar">Tiếp: Ngữ pháp →</button></p></section>' +
 
@@ -1806,69 +1803,230 @@
   }
 
   // =====================================================================
-  // REVIEW (spaced repetition flashcards)
+  // FLASHCARDS ("thẻ từ vựng", Anki-style spaced repetition)
   // =====================================================================
+  /** Usage example with audio, the word in bold, its reading (Japanese) and translation. */
+  function cardExample(c, ex, word, slow) {
+    if (!ex) return '';
+    return '<div class="card-ex">' + speakBtn(ex.en, { slow: slow }) + '<div>' +
+      '<div class="ex-en">' + L.cards.highlight(c, ex.en, word, esc) + '</div>' +
+      (c.script === 'ja' && ex.ipa ? '<div class="ex-reading">' + esc(ex.ipa) + '</div>' : '') +
+      '<div class="ex-vi">' + esc(ex.vi) + '</div></div></div>';
+  }
+
+  function statusChip(word) {
+    var st = L.cards.status(word);
+    return '<span class="card-chip st-' + st.cls + '">' + esc(st.label) + '</span>';
+  }
+
+  /** "Next card in 3 hours", "new-card limit reached"… for a deck with nothing due. */
+  function deckIdleNote(cards) {
+    var now = Date.now(), next = Infinity, hasNew = false;
+    cards.forEach(function (card) {
+      var s = L.cards.getState(card.key);
+      if (!s) hasNew = true;
+      else if (s.due > now && s.due < next) next = s.due;
+    });
+    var parts = [];
+    if (hasNew && !L.cards.newLimitLeft()) parts.push('Bạn đã học đủ ' + (store.settings().newPerDay || 20) + ' thẻ mới hôm nay (đổi trong <a href="#/settings">Cài đặt</a>).');
+    if (next < Infinity) parts.push('Thẻ tiếp theo đến hạn sau <b>' + L.cards.fmtDelay(next - now) + '</b>.');
+    return parts.join(' ');
+  }
+
+  /**
+   * Deck overview (counts + start button), then the study session.
+   * o: { head, queue, cards, cramPool, endActions, again }
+   */
+  function deckOverview(c, o) {
+    var k = L.cards.counts(o.queue, Date.now());
+    app.innerHTML = o.head +
+      '<div class="panel deck-overview">' +
+        '<div class="deck-counts">' +
+          '<div class="dc dc-new"><b>' + k.newCards + '</b><span>Mới</span></div>' +
+          '<div class="dc dc-learn"><b>' + k.learning + '</b><span>Đang học</span></div>' +
+          '<div class="dc dc-rev"><b>' + k.review + '</b><span>Cần ôn</span></div>' +
+        '</div>' +
+        (o.queue.length
+          ? '<button class="btn btn-red btn-big deck-start">▶ Học ngay (' + o.queue.length + ' thẻ)</button>'
+          : '<p class="deck-idle">🎉 Không còn thẻ nào đến hạn. ' + deckIdleNote(o.cards) + '</p>') +
+        (o.cramPool.length
+          ? '<p><button class="btn btn-ghost-dark deck-cram">⚡ Ôn lướt ' + o.cramPool.length + ' thẻ</button> <span class="muted small">không thay đổi lịch ôn</span></p>'
+          : '') +
+        '<details class="deck-help"><summary>Học thẻ thế nào?</summary><ul>' +
+          '<li>Nhìn mặt trước, <b>tự nhớ</b> nghĩa (hoặc từ) trước khi lật. Nghe 🔊 và đọc to theo.</li>' +
+          '<li>Bấm <b>Hiện đáp án</b> (phím <kbd>Space</kbd>) để xem nghĩa, câu ví dụ và bản dịch.</li>' +
+          '<li>Tự chấm: <b class="t-again">Học lại</b> (quên) · <b class="t-hard">Khó</b> · <b class="t-good">Được</b> · <b class="t-easy">Dễ</b> (phím <kbd>1</kbd>–<kbd>4</kbd>). Số trên nút là lúc thẻ quay lại.</li>' +
+          '<li>Thẻ mới được nhắc lại sau 1 và 10 phút, sau đó giãn dần thành ngày, tuần, tháng – giống ứng dụng Anki. Nhớ càng tốt, thẻ càng ít xuất hiện.</li>' +
+          '<li>Âm thanh được đọc bằng giọng của trình duyệt; chọn giọng và tốc độ trong <a href="#/settings">Cài đặt</a>.</li>' +
+        '</ul></details>' +
+      '</div>';
+    var start = $('.deck-start', app), cram = $('.deck-cram', app);
+    if (start) start.addEventListener('click', function () { cardSession(c, o.queue, { head: o.head, endActions: o.endActions, again: o.again }); });
+    if (cram) cram.addEventListener('click', function () { cardSession(c, o.cramPool, { head: o.head, endActions: o.endActions, again: o.again, cram: true }); });
+    keyHandler = function (e) {
+      if (e.key !== ' ' || e.target !== document.body) return;
+      var b = start || cram;
+      if (b) { e.preventDefault(); b.click(); }
+    };
+  }
+
+  /**
+   * One study session over `cards`. Cards still in learning (1–10 min steps) come back
+   * within the session. In cram mode nothing is saved: "Học lại" just shows the card again.
+   */
+  function cardSession(c, cards, opts) {
+    var queue = cards.slice(), later = [], answered = 0, tally = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    var autoplay = store.settings().cardAutoplay !== false;
+    var cur = null, revealed = false;
+    app.innerHTML = opts.head +
+      '<div class="card-session"><div class="card-counts"></div>' +
+      '<div class="study-card' + (opts.cram ? ' cram' : '') + '" aria-live="polite"></div><div class="card-bar"></div></div>';
+    var box = $('.study-card', app), bar = $('.card-bar', app), countsEl = $('.card-counts', app);
+
+    function kind(card) {
+      var s = L.cards.getState(card.key);
+      return !s ? 'new' : s.ivl === 0 ? 'learn' : 'rev';
+    }
+    function renderCounts() {
+      var left = [cur].concat(queue, later.map(function (x) { return x.card; }));
+      if (opts.cram) { countsEl.innerHTML = '<span class="cc cc-rev">Còn ' + left.length + ' thẻ</span><span class="muted small">Ôn lướt · không đổi lịch</span>'; return; }
+      var k = { 'new': 0, learn: 0, rev: 0 };
+      left.forEach(function (card) { k[kind(card)]++; });
+      var on = kind(cur);
+      countsEl.innerHTML =
+        '<span class="cc cc-new' + (on === 'new' ? ' on' : '') + '" title="Thẻ mới">' + k['new'] + ' mới</span>' +
+        '<span class="cc cc-learn' + (on === 'learn' ? ' on' : '') + '" title="Đang học">' + k.learn + ' đang học</span>' +
+        '<span class="cc cc-rev' + (on === 'rev' ? ' on' : '') + '" title="Cần ôn">' + k.rev + ' cần ôn</span>';
+    }
+    function pick() {
+      var now = Date.now();
+      later.sort(function (a, b) { return a.due - b.due; });
+      if (later.length && later[0].due <= now) return later.shift().card;
+      if (queue.length) return queue.shift();
+      if (later.length) return later.shift().card; // learn ahead, as Anki does near the end
+      return null;
+    }
+    function wordBlock(v) {
+      return '<div class="sc-word">' + esc(v.en) + '</div>' +
+        (v.ipa ? '<div class="sc-ipa">' + esc(v.ipa) + '</div>' : '') +
+        '<div class="sc-audio">' + speakBtn(v.en, { slow: true, big: true }) + '</div>';
+    }
+    function show() {
+      cur = pick();
+      revealed = false;
+      if (!cur) return finish();
+      renderCounts();
+      var v = cur.v, rev = cur.dir === 'r';
+      box.innerHTML =
+        '<div class="sc-meta">' + esc(cur.lesson.title) + (rev ? ' · thẻ ngược' : '') + '</div>' +
+        '<div class="sc-emoji">' + (v.emoji || '✨') + '</div>' +
+        (rev ? '<div class="sc-word sc-vi">' + esc(v.vi) + '</div><div class="muted">' + esc(c.name) + ' nói thế nào?</div>' : wordBlock(v)) +
+        '<div class="sc-back" hidden></div>';
+      bar.innerHTML = '<button class="btn btn-green btn-big sc-show">Hiện đáp án <kbd>Space</kbd></button>';
+      $('.sc-show', bar).addEventListener('click', reveal);
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      if (autoplay && !rev) L.speech.speak(v.en);
+    }
+    function reveal() {
+      if (revealed || !cur) return;
+      revealed = true;
+      var v = cur.v, rev = cur.dir === 'r';
+      var back = $('.sc-back', box);
+      back.innerHTML = '<hr>' + (rev ? wordBlock(v) : '<div class="sc-meaning">' + esc(v.vi) + '</div>') +
+        cardExample(c, L.cards.exampleFor(c, cur.lesson, v), v.en, true);
+      back.hidden = false;
+      if (autoplay && rev) L.speech.speak(v.en);
+      bar.innerHTML = '<div class="grade-row">' + L.cards.GRADES.map(function (gr) {
+        var hint = opts.cram ? (gr.grade === 1 ? 'xem lại' : 'xong') : L.cards.preview(cur.key, gr.grade);
+        return '<button class="grade-btn g-' + gr.cls + '" data-grade="' + gr.grade + '">' +
+          '<span class="g-ivl">' + esc(hint) + '</span><span class="g-name">' + gr.name + '</span><kbd>' + gr.grade + '</kbd></button>';
+      }).join('') + '</div>';
+      $$('[data-grade]', bar).forEach(function (b) {
+        b.addEventListener('click', function () { grade(+b.getAttribute('data-grade')); });
+      });
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    }
+    function grade(g) {
+      if (!cur || !revealed) return;
+      tally[g]++;
+      answered++;
+      if (opts.cram) { if (g === 1) queue.push(cur); }
+      else {
+        var s = L.cards.answer(cur.key, g);
+        if (s.ivl === 0) later.push({ card: cur, due: s.due });
+        renderStats();
+      }
+      show();
+    }
+    function finish() {
+      cur = null;
+      keyHandler = null;
+      app.innerHTML = opts.head + '<div class="panel center"><div class="result-icon">' + (opts.cram ? '⚡' : '🎉') + '</div>' +
+        '<h2>' + (opts.cram ? 'Xong lượt ôn lướt!' : 'Xong lượt học thẻ!') + '</h2>' +
+        '<p>' + answered + ' lượt trả lời · <b class="t-again">Học lại ' + tally[1] + '</b> · <b class="t-hard">Khó ' + tally[2] + '</b> · ' +
+          '<b class="t-good">Được ' + tally[3] + '</b> · <b class="t-easy">Dễ ' + tally[4] + '</b></p>' +
+        (opts.cram ? '' : '<p class="muted">Mỗi thẻ sẽ quay lại đúng lúc bạn sắp quên. Hẹn gặp lại!</p>') +
+        '<p><button class="btn btn-red" data-again>Xem lại bộ thẻ</button> ' + opts.endActions + '</p></div>';
+      $('[data-again]', app).addEventListener('click', opts.again);
+      if (answered) celebrate();
+    }
+    keyHandler = function (e) {
+      if (!cur || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        if (!revealed) reveal(); else if (e.key === ' ') grade(3);
+      } else if (revealed && /^[1-4]$/.test(e.key)) {
+        e.preventDefault();
+        grade(+e.key);
+      } else if (e.key === 'r' || e.key === 'R') {
+        L.speech.speak(cur.v.en);
+      }
+    };
+    show();
+  }
+
+  /** Daily review over every word of the lessons you have started. */
   function viewReview() {
     var c = course();
-    var today = new Date().toISOString().slice(0, 10);
-    var words = [];
-    c.lessonList.forEach(function (l) {
-      var lp = store.peekLesson(l.id);
-      if (lp.learned || Object.keys(lp.skills).length) words = words.concat(l.vocab);
-    });
-    if (!words.length) {
-      app.innerHTML = '<div class="panel center empty"><div class="result-icon">🌱</div><h1>Chưa có từ để ôn</h1>' +
-        '<p class="muted">Hãy học bài đầu tiên, các từ vựng sẽ xuất hiện ở đây để bạn ôn tập mỗi ngày.</p>' +
+    var lessons = L.cards.learnedLessons(c);
+    if (!lessons.length) {
+      app.innerHTML = '<div class="panel center empty"><div class="result-icon">🌱</div><h1>Chưa có thẻ để ôn</h1>' +
+        '<p class="muted">Hãy học bài đầu tiên, từ vựng của bài sẽ thành thẻ để bạn ôn mỗi ngày.</p>' +
         '<a class="btn btn-red" href="#/course">Đến lộ trình</a></div>';
       return;
     }
-    var due = words.filter(function (w) { var it = store.srsItem(w.en); return !it.due || it.due <= today; });
-    var deck = L.exercises.shuffle(due).sort(function (a, b) { return store.srsItem(a.en).box - store.srsItem(b.en).box; }).slice(0, 20);
-    var mastered = words.filter(function (w) { return store.srsItem(w.en).box >= 4; }).length;
+    var deck = L.cards.reviewDeck(c);
+    var seen = deck.cards.filter(function (card) { return L.cards.getState(card.key); });
+    var mature = seen.filter(function (card) { return L.cards.getState(card.key).ivl >= 21; }).length;
+    var head = '<div class="page-head"><h1>🃏 Thẻ từ vựng</h1><p class="muted">' +
+      deck.total + ' thẻ từ ' + lessons.length + ' bài đã học · ' + seen.length + ' thẻ đã gặp · ' + mature + ' thẻ đã thuộc (≥ 21 ngày)' +
+      ' · <a href="#/settings">⚙️ Cài đặt thẻ</a></p></div>';
+    deckOverview(c, {
+      head: head, queue: deck.queue, cards: deck.cards,
+      cramPool: L.exercises.shuffle(seen).slice(0, 20),
+      endActions: '<a class="btn btn-green" href="#/course">Về lộ trình</a>',
+      again: viewReview,
+    });
+  }
 
-    var head = '<div class="page-head"><h1>🔁 Ôn tập từ vựng</h1><p class="muted">' + words.length + ' từ đã học · ' + mastered + ' từ đã thuộc · ' + due.length + ' từ cần ôn hôm nay</p></div>';
-
-    if (!deck.length) {
-      app.innerHTML = head + '<div class="panel center empty"><div class="result-icon">🎉</div><h2>Bạn đã ôn hết từ hôm nay!</h2><p class="muted">Quay lại vào ngày mai nhé. Từ được ôn theo phương pháp lặp lại ngắt quãng.</p><a class="btn btn-red" href="#/course">Học bài mới</a></div>';
-      return;
-    }
-
-    var idx = 0, remembered = 0;
-    app.innerHTML = head + '<div class="flash-wrap"><div class="counter center"></div><div class="flashcard" tabindex="0"></div><div class="flash-actions"></div></div>';
-    var card = $('.flashcard', app), actions = $('.flash-actions', app), counter = $('.counter', app);
-
-    function showCard() {
-      if (idx >= deck.length) {
-        app.innerHTML = head + '<div class="panel center"><div class="result-icon">🎉</div><h2>Xong lượt ôn tập!</h2><p>Bạn nhớ ' + remembered + '/' + deck.length + ' từ.</p><a class="btn btn-red" href="#/review" data-again>Ôn tiếp</a> <a class="btn btn-green" href="#/course">Về lộ trình</a></div>';
-        $('[data-again]', app).addEventListener('click', function (e) { e.preventDefault(); viewReview(); });
-        celebrate();
-        return;
-      }
-      var w = deck[idx];
-      counter.textContent = (idx + 1) + ' / ' + deck.length;
-      card.classList.remove('flipped');
-      card.innerHTML = '<div class="flash-front"><div class="vocab-emoji">' + (w.emoji || '✨') + '</div><div class="flash-word">' + esc(w.en) + '</div><div class="vocab-ipa">' + esc(w.ipa || '') + '</div><div class="muted">Bấm vào thẻ để xem nghĩa</div></div>' +
-        '<div class="flash-back"><div class="flash-word">' + esc(w.vi) + '</div><div class="muted">' + esc(w.en) + '</div></div>';
-      actions.innerHTML = speakBtn(w.en, { slow: true }) + '<button class="btn btn-ghost-dark" data-ans="0">😕 Chưa nhớ</button><button class="btn btn-green" data-ans="1">😊 Đã nhớ</button>';
-      L.speech.speak(w.en);
-      $$('[data-ans]', actions).forEach(function (b) {
-        b.addEventListener('click', function () {
-          var ok = b.getAttribute('data-ans') === '1';
-          store.srsAnswer(w.en, ok);
-          if (ok) remembered++;
-          renderStats();
-          idx++;
-          showCard();
-        });
-      });
-    }
-    card.addEventListener('click', function () { card.classList.toggle('flipped'); });
-    keyHandler = function (e) {
-      if (e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
-      if (e.key === '1') { var b = $('[data-ans="0"]', actions); if (b) b.click(); }
-      if (e.key === '2') { var b2 = $('[data-ans="1"]', actions); if (b2) b2.click(); }
-    };
-    showCard();
+  /** Cards of one lesson (no daily new-card limit), reached from the lesson's vocabulary tab. */
+  function viewCards(id) {
+    var c = course();
+    var lesson = c.lessonById[id];
+    if (!lesson) return viewNotFound();
+    if (!store.isLessonUnlocked(c, lesson)) { toast('Hãy hoàn thành bài trước để mở khoá bài này 🔒'); location.hash = '#/course'; return; }
+    store.markLearned(lesson.id); // its words now also belong in the daily review
+    var unit = c.units[lesson.unitIndex];
+    var deck = L.cards.lessonDeck(c, lesson);
+    var head = '<div class="breadcrumb"><a href="#/course">Lộ trình</a> › Chặng ' + (unit.index + 1) + ' › <a href="#/lesson/' + lesson.id + '">' + esc(lesson.title) + '</a></div>' +
+      '<div class="page-head"><h1>🃏 Thẻ từ vựng · ' + esc(lesson.title) + '</h1><p class="muted">' + deck.total + ' thẻ · ' +
+      lesson.vocab.length + ' từ kèm phiên âm, âm thanh và câu ví dụ</p></div>';
+    deckOverview(c, {
+      head: head, queue: deck.queue, cards: deck.cards,
+      cramPool: L.exercises.shuffle(deck.cards),
+      endActions: '<a class="btn btn-green" href="#/lesson/' + lesson.id + '">Về bài học</a> <a class="btn btn-ghost-dark" href="#/review">Ôn mọi thẻ</a>',
+      again: function () { viewCards(id); },
+    });
   }
 
   // =====================================================================
@@ -1982,6 +2140,16 @@
         '<label class="toggle"><input type="checkbox" class="dark-toggle"' + (s.theme === 'dark' ? ' checked' : '') + ' /> Chế độ tối</label>' +
         '<label class="toggle"><input type="checkbox" class="rain-toggle"' + (s.rain ? ' checked' : '') + ' /> Hiệu ứng mưa nhẹ</label>' +
         '<label class="toggle"><input type="checkbox" class="unlock-toggle"' + (s.unlockAll ? ' checked' : '') + ' /> Mở khoá tất cả bài học (dành cho người đã có nền tảng)</label>' +
+        '<h2>🃏 Thẻ từ vựng</h2>' +
+        '<label class="field"><span>Số thẻ mới mỗi ngày (phần Ôn tập)</span><select class="new-per-day">' +
+          [5, 10, 15, 20, 30, 50].map(function (n) { return '<option value="' + n + '"' + (n === (s.newPerDay || 20) ? ' selected' : '') + '>' + n + ' thẻ</option>'; }).join('') +
+        '</select></label>' +
+        '<label class="field"><span>Chiều thẻ</span><select class="card-dir">' +
+          [['forward', 'Từ → nghĩa'], ['reverse', 'Nghĩa → từ'], ['both', 'Cả hai chiều (gấp đôi số thẻ)']].map(function (o) {
+            return '<option value="' + o[0] + '"' + (o[0] === (s.cardDir || 'forward') ? ' selected' : '') + '>' + o[1] + '</option>';
+          }).join('') +
+        '</select></label>' +
+        '<label class="toggle"><input type="checkbox" class="card-autoplay"' + (s.cardAutoplay !== false ? ' checked' : '') + ' /> Tự động đọc từ khi hiện thẻ</label>' +
         '<h2>🧪 Hỗ trợ của trình duyệt</h2>' +
         '<ul class="support">' +
           '<li>' + (L.speech.ttsSupported ? '✅' : '❌') + ' Đọc văn bản (phần Nghe)' + (voices.length ? ' – ' + voices.length + ' giọng ' + esc(c.name) : (L.speech.ttsSupported ? ' – chưa tìm thấy giọng ' + esc(c.name) : '')) + '</li>' +
@@ -1999,6 +2167,9 @@
     $('.dark-toggle', app).addEventListener('change', function (e) { setTheme(e.target.checked ? 'dark' : 'light'); });
     $('.rain-toggle', app).addEventListener('change', function (e) { setRain(e.target.checked); });
     $('.unlock-toggle', app).addEventListener('change', function (e) { store.setSetting('unlockAll', e.target.checked); });
+    $('.new-per-day', app).addEventListener('change', function (e) { store.setSetting('newPerDay', +e.target.value); });
+    $('.card-dir', app).addEventListener('change', function (e) { store.setSetting('cardDir', e.target.value); });
+    $('.card-autoplay', app).addEventListener('change', function (e) { store.setSetting('cardAutoplay', e.target.checked); });
     $('.reset', app).addEventListener('click', function () {
       if (confirm('Xoá toàn bộ tiến độ học? Thao tác này không thể hoàn tác.')) {
         store.reset(); renderStats(); toast('Đã xoá tiến độ.');
@@ -2024,7 +2195,7 @@
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     var parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
     var page = parts[0] || 'home';
-    var navPage = page === 'lesson' || page === 'study' || page === 'test' ? 'course' :
+    var navPage = page === 'lesson' || page === 'study' || page === 'test' || page === 'cards' ? 'course' :
       page === 'pron' ? 'pronunciation' :
       page === 'practice' ? (parts[2] === 'pron' ? 'pronunciation' : 'course') : page;
     $$('#nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-nav') === navPage); });
@@ -2044,6 +2215,7 @@
     else if (page === 'pronunciation') viewPronList();
     else if (page === 'pron') viewPronLesson(parts[1]);
     else if (page === 'review') viewReview();
+    else if (page === 'cards') viewCards(parts[1]);
     else if (page === 'test') viewTest(parts[1]);
     else if (page === 'talk') { if (parts[1]) viewTalk(parts[1], parts[2]); else viewTalkList(); }
     else if (page === 'alphabet') viewAlphabet(parts[1]);
