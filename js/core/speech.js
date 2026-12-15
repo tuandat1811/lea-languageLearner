@@ -3,6 +3,9 @@
   var synth = window.speechSynthesis;
   var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   var voices = [];
+  var speakId = 0;   // increases with every speak(); older requests stop retrying
+  var current = null; // the utterance being spoken (held so Chrome can't garbage-collect it)
+  var endPrevious = null; // resolves the previous speak() promise when a new one starts
 
   function loadVoices() {
     if (!synth) return;
@@ -44,27 +47,61 @@
       if (!synth) return Promise.resolve();
       var course = L.getCourse(L.store.settings().lang);
       var lang = course.speechLang;
+      var id = ++speakId;
+      if (endPrevious) endPrevious();
+      // Chrome drops an utterance queued right after cancel() (often with online voices such
+      // as "Google 日本語"), so wait a moment when something was still playing.
+      var busy = synth.speaking || synth.pending;
       synth.cancel();
       return new Promise(function (resolve) {
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = lang;
-        var v = pickVoice(lang);
-        if (v) u.voice = v;
         var rate = L.store.settings().rate || 0.85;
-        u.rate = opts.slow ? Math.max(0.5, rate * 0.65) : rate;
+        rate = opts.slow ? Math.max(0.5, rate * 0.65) : rate;
         // Chrome sometimes never fires onend (hidden tab, no voice). Resolve anyway after
         // roughly the time the text takes to read, so dialogues and role-play never stall.
         var finished = false;
-        var timer = setTimeout(finish, 1500 + text.length * 110 / u.rate);
+        var timer = setTimeout(finish, 2500 + text.length * 110 / rate);
+        var retried = false;
+        endPrevious = finish;
         function finish() {
           if (finished) return;
           finished = true;
+          if (endPrevious === finish) endPrevious = null;
           clearTimeout(timer);
           resolve();
         }
-        u.onend = finish;
-        u.onerror = finish;
-        synth.speak(u);
+        function attempt() {
+          if (finished || id !== speakId) return finish();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          var v = pickVoice(lang);
+          if (v) u.voice = v;
+          u.rate = rate;
+          var started = false;
+          u.onstart = function () { started = true; };
+          u.onend = function () { if (u === current) finish(); };
+          u.onerror = function (e) {
+            if (u !== current) return; // replaced by our own retry
+            current = null;
+            // A newer speak() cancelled this one: that is expected, not a failure.
+            if (e && (e.error === 'interrupted' || e.error === 'canceled')) return finish();
+            retry();
+          };
+          // Keep a reference: Chrome garbage-collects pending utterances and then never plays them.
+          current = u;
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+          // Chrome's speech engine sometimes stalls silently; if nothing starts, try once more.
+          setTimeout(function () { if (!started && !finished && id === speakId) retry(); }, 2000);
+        }
+        function retry() {
+          if (retried || finished || id !== speakId) return finish();
+          retried = true;
+          current = null;
+          synth.cancel();
+          setTimeout(attempt, 80);
+        }
+        if (busy) setTimeout(attempt, 80);
+        else attempt();
       });
     },
 
