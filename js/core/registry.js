@@ -47,8 +47,25 @@ window.LEA = window.LEA || {};
     });
   }
 
+  /**
+   * Other courses may write the target text under their own code ({ es: 'hola', vi }) to
+   * keep data readable. The engine reads `en`, so copy it over (idempotent).
+   */
+  function prepTarget(course) {
+    var k = course.code;
+    function prep(item) { if (item && item[k] !== undefined) item.en = item[k]; }
+    course.units.forEach(function (unit) {
+      unit.lessons.forEach(function (lesson) {
+        lesson.vocab.forEach(function (v) { prep(v); prep(v.ex); });
+        lesson.sentences.forEach(prep);
+        lesson.grammar.examples.forEach(prep);
+      });
+    });
+  }
+
   function index(course) {
     if (course.script === 'ja') prepJapanese(course);
+    else if (course.code !== 'en') prepTarget(course);
     course.lessonList = [];
     course.lessonById = {};
     course.units.forEach(function (unit, ui) {

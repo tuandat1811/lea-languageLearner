@@ -839,3 +839,6 @@ body.in-practice .site-footer { display: none; }
 .vocab-card.adv { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--card) 40%); }
 .vocab-card.adv .vocab-en { color: #9a6410; }
 [data-theme="dark"] .vocab-card.adv .vocab-en { color: var(--gold); }
+.accent-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin-top: 12px; }
+.accent-key { min-width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); font: 700 1.05rem var(--font); cursor: pointer; }
+.accent-key:hover { border-color: var(--accent); color: var(--accent); }

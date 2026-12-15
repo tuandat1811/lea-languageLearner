@@ -1303,6 +1303,35 @@
     pron_group: '👄 Chọn cách đọc đúng',
   };
 
+  /**
+   * Buttons for letters a keyboard may lack (Spanish ñ, ü…): course.accentKeys.
+   * A click types the letter at the caret of the last focused answer box.
+   */
+  function addAccentBar(root) {
+    var keys = course().accentKeys, inputs = $$('.answer-input', root);
+    if (!keys || !inputs.length) return;
+    var target = inputs[0];
+    inputs.forEach(function (inp) { inp.addEventListener('focus', function () { target = inp; }); });
+    var bar = document.createElement('div');
+    bar.className = 'accent-bar';
+    bar.innerHTML = '<span class="muted small">Chữ đặc biệt:</span>' + keys.map(function (k) {
+      return '<button type="button" class="accent-key" tabindex="-1" data-ch="' + esc(k) + '">' + esc(k) + '</button>';
+    }).join('');
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); }); // keep the caret in the box
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ch]');
+      if (!b || target.disabled) return;
+      var s = target.selectionStart == null ? target.value.length : target.selectionStart;
+      var t = target.selectionEnd == null ? s : target.selectionEnd;
+      var ch = b.getAttribute('data-ch');
+      target.value = target.value.slice(0, s) + ch + target.value.slice(t);
+      target.focus();
+      target.setSelectionRange(s + ch.length, s + ch.length);
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    root.appendChild(bar);
+  }
+
   function optionsHtml(opts) {
     return '<div class="options">' + opts.map(function (o, i) {
       return '<button class="option" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd><span>' + esc(o) + '</span></button>';
@@ -1699,6 +1728,7 @@
       $('.counter', app).textContent = (i + 1) + '/' + exs.length;
       hint.textContent = (ex.prompt || HINTS[ex.type] || '').replace('tiếng Anh', langLower());
       body.innerHTML = R[ex.type].html(ex);
+      addAccentBar(body);
 
       var state = { locked: false, check: null, key: null };
       foot.innerHTML = '<button class="btn btn-red btn-lg check-btn" disabled>Kiểm tra</button>';
